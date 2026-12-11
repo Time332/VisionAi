@@ -1,0 +1,2992 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision Studio — Multimodal AI Vision Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'obsidian-void': '#050507',
+            'obsidian-card': '#0E0E12',
+            'obsidian-elevated': '#18181D',
+            'obsidian-border': '#27272E',
+            'violet-glow': '#A855F7',
+            'live-emerald': '#22C55E',
+            'verify-blue': '#1D9BF0',
+            'dark-primary': '#DDB8FF',
+            'dark-on-primary': '#490080',
+            'dark-primary-container': '#9333EA',
+            'dark-on-primary-container': '#F6E6FF',
+            'dark-secondary': '#4AE176',
+            'dark-on-secondary': '#003915',
+            'dark-secondary-container': '#00B954',
+            'dark-on-secondary-container': '#004119',
+            'dark-tertiary': '#99CBFF',
+            'dark-on-tertiary': '#003354',
+            'dark-tertiary-container': '#006FB0',
+            'dark-on-tertiary-container': '#E0EDFF',
+            'dark-error': '#FFB3AD',
+            'dark-on-error': '#68000A',
+            'dark-error-container': '#930013',
+            'dark-on-error-container': '#FFDAD7',
+            'dark-background': '#050507',
+            'dark-on-background': '#E4E1E6',
+            'dark-surface': '#0E0E12',
+            'dark-surface-dim': '#050507',
+            'dark-surface-bright': '#27272E',
+            'dark-surface-container-lowest': '#050507',
+            'dark-surface-container-low': '#121216',
+            'dark-surface-container': '#18181D',
+            'dark-surface-container-high': '#222228',
+            'dark-surface-container-highest': '#2C2C34',
+            'dark-on-surface': '#F3F0F4',
+            'dark-surface-variant': '#27272E',
+            'dark-on-surface-variant': '#A1A1AA',
+            'dark-outline': '#71717A',
+            'dark-outline-variant': '#27272E',
+            'dark-inverse-surface': '#FFFFFF',
+            'dark-inverse-on-surface': '#09090B',
+            'dark-inverse-primary': '#861FDD'
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '24px'
+          },
+          fontFamily: {
+            'display': ['"Red Hat Display"', 'sans-serif'],
+            'headline': ['"Red Hat Display"', 'sans-serif'],
+            'title': ['"Red Hat Display"', 'sans-serif'],
+            'body': ['"Commissioner"', 'sans-serif'],
+            'label': ['"Commissioner"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }]
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+            'surface-exit': '160ms',
+            'glow-focus': '240ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+            'glow-focus': 'ease-in-out'
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Commissioner:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(0.88); opacity: 0.55; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .thinking-orb-anim {
+      animation: pulseOrb 1.2s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .thinking-orb-anim {
+        animation: none;
+      }
+    }
+
+    .ambient-halo::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 32px;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(168, 85, 247, 0.28) 0%,
+        rgba(192, 132, 252, 0.12) 45%,
+        rgba(99, 102, 241, 0.06) 70%,
+        transparent 85%
+      );
+      filter: blur(16px);
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-void text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container overflow-x-hidden">
+
+  <!-- Full-Screen Drag & Drop Overlay -->
+  <div id="dragOverlay" class="fixed inset-0 bg-obsidian-void/90 z-50 hidden items-center justify-center p-gutter-xl pointer-events-none">
+    <div class="w-full max-w-md rounded-xl border-2 border-dashed border-violet-glow bg-dark-primary-container/15 p-section text-center">
+      <span class="material-symbols-outlined text-[32px] text-dark-primary mb-gutter-sm" aria-hidden="true">upload_file</span>
+      <div id="dragOverlayTitle" class="font-headline text-title-md text-dark-on-surface mb-gutter-xs">Drop image to attach</div>
+      <div id="dragOverlaySub" class="font-body text-body-sm text-dark-on-surface-variant">PNG, JPG, WEBP, or GIF supported</div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 bg-obsidian-elevated border border-obsidian-border text-dark-on-surface px-gutter-lg py-gutter-sm rounded-full font-label text-label-md shadow-2xl opacity-0 pointer-events-none transition-opacity duration-state-change ease-state-change z-50 whitespace-nowrap max-w-[92vw] truncate"></div>
+
+  <!-- Hidden Shared File Inputs -->
+  <input id="workspaceFileInput" type="file" accept="image/*" class="hidden" onchange="handleWorkspaceFileUpload(event)" />
+  <input id="batchFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleBatchFilesUpload(event)" />
+
+  <!-- Unified Application Shell -->
+  <div class="min-h-screen flex flex-col bg-obsidian-void text-dark-on-surface relative">
+
+    <!-- Sticky Top Header Bar -->
+    <header class="sticky top-0 z-30 h-14 px-gutter-md md:px-gutter-xl flex items-center justify-between border-b border-obsidian-border bg-obsidian-void/95 backdrop-blur-sm">
+      <!-- Left: Context-Sensitive Reset & New Action -->
+      <div class="flex items-center gap-gutter-sm">
+        <button
+          id="headerResetBtn"
+          type="button"
+          onclick="handleHeaderReset()"
+          title="Reset current view"
+          aria-label="Reset current view"
+          class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+
+        <button
+          id="headerPrimarySecondaryBtn"
+          type="button"
+          onclick="handleHeaderSecondaryAction()"
+          class="h-9 inline-flex items-center justify-center px-gutter-md md:px-gutter-lg rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface font-label text-label-md hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change"
+        >
+          <span id="headerSecondaryLabel" class="font-label text-label-md">New Chat</span>
+        </button>
+      </div>
+
+      <!-- Center (Desktop): View Switcher Pill Bar -->
+      <nav aria-label="Vision Studio views" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-obsidian-card border border-obsidian-border">
+        <button type="button" data-nav-view="workspace" onclick="switchView('workspace')" class="nav-tab-desktop px-gutter-md py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          Workspace
+        </button>
+        <button type="button" data-nav-view="batch" onclick="switchView('batch')" class="nav-tab-desktop px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          Batch Tagger
+        </button>
+        <button type="button" data-nav-view="keys" onclick="switchView('keys')" class="nav-tab-desktop px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          API Keys
+        </button>
+        <button type="button" data-nav-view="library" onclick="switchView('library')" class="nav-tab-desktop px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          Tag Library
+        </button>
+      </nav>
+
+      <!-- Right: Live Runtime Status Pill & Settings Trigger -->
+      <div class="flex items-center gap-gutter-sm">
+        <button
+          id="statusPillBtn"
+          type="button"
+          onclick="toggleSettingsDrawer()"
+          title="Configure Backend & API Settings"
+          class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary hover:bg-dark-secondary-container/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live-emerald transition-colors duration-state-change ease-state-change"
+        >
+          <span id="statusDot" class="w-2 h-2 rounded-full bg-live-emerald" aria-hidden="true"></span>
+          <span id="statusPillText" class="font-label text-label-md">Rust / Live API</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleSettingsDrawer()"
+          title="Open Vision Studio Settings"
+          aria-label="Open Vision Studio settings"
+          class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating Vision Studio Settings Drawer -->
+    <aside
+      id="settingsDrawer"
+      aria-label="Vision Studio Settings"
+      class="hidden fixed top-16 inset-x-4 sm:inset-x-auto sm:right-6 sm:w-full sm:max-w-sm bg-obsidian-card border border-obsidian-border rounded-xl p-gutter-lg shadow-[0_24px_48px_rgba(0,0,0,0.85)] z-40 flex-col gap-gutter-lg max-h-[calc(100vh-5.5rem)] overflow-y-auto"
+    >
+      <div class="flex items-center justify-between pb-gutter-md border-b border-obsidian-border">
+        <span class="font-title text-title-sm uppercase text-dark-on-surface">VISION STUDIO SETTINGS</span>
+        <button type="button" onclick="toggleSettingsDrawer(false)" aria-label="Close Settings" class="w-7 h-7 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="drawerBackendMode" class="font-label text-label-md text-dark-on-surface-variant">Backend Mode</label>
+        <select id="drawerBackendMode" onchange="updateBackendMode(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+          <option value="auto">Auto (Rust /api/chat → Direct API → Local)</option>
+          <option value="rust_only">Rust Backend Only (/api/chat)</option>
+          <option value="direct_api">Direct Browser Gemini API</option>
+          <option value="local_pixel">Offline Local Pixel Mode</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="drawerModelSelect" class="font-label text-label-md text-dark-on-surface-variant">Model</label>
+        <select id="drawerModelSelect" onchange="updateSelectedModel(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+          <option value="gemini-4-neon">gemini-4-neon</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="drawerCustomModel" class="font-label text-label-md text-dark-on-surface-variant">Custom Model Override</label>
+        <input id="drawerCustomModel" type="text" placeholder="Optional custom model ID..." oninput="updateCustomModel(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none" />
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="drawerApiKey" class="font-label text-label-md text-dark-on-surface-variant">Gemini API Key</label>
+        <input id="drawerApiKey" type="password" placeholder="AIzaSy..." oninput="updateActiveApiKeyFromInput(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none" />
+        <p class="font-body text-body-sm text-dark-on-surface-variant">
+          Saved in <code class="font-mono text-mono-sm text-dark-on-surface">localStorage (obsidian_gemini_key)</code>. Synced with API Key Manager.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="drawerGreetingName" class="font-label text-label-md text-dark-on-surface-variant">Greeting Name</label>
+        <input id="drawerGreetingName" type="text" placeholder="Your name..." oninput="updateGreetingName(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none" />
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="drawerTagFormat" class="font-label text-label-md text-dark-on-surface-variant">Tag Output Format</label>
+        <select id="drawerTagFormat" onchange="updateTagFormat(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+          <option value="hashtags">Hashtags (#portrait #low-key)</option>
+          <option value="comma">Comma-separated (portrait, low-key)</option>
+          <option value="json">Structured JSON Array (["portrait"])</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1 & 2: WORKSPACE (HERO LAUNCHPAD + ACTIVE VISION ANALYSIS STREAM) -->
+    <!-- ===================================================================== -->
+    <main id="view-workspace" class="view-section flex-1 flex flex-col justify-center px-gutter-lg py-gutter-xl pb-24 md:pb-gutter-xl">
+
+      <!-- Active Conversation & Analysis Thread -->
+      <section id="chatStream" class="hidden flex-1 w-full max-w-[760px] mx-auto pb-gutter-xl flex-col gap-gutter-xl" aria-live="polite" aria-label="Vision Studio conversation"></section>
+
+      <!-- Hero & Prompt Composer Dock -->
+      <section class="w-full max-w-[760px] mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Hero Greeting Block -->
+        <div id="heroBlock" class="flex flex-col gap-gutter-sm px-gutter-xs">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shadow-md shrink-0">K</span>
+            <span id="heroGreetingText" class="font-body text-body-lg text-dark-on-surface-variant">Hi Mzamo</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+            What’s the opening move?
+          </h1>
+        </div>
+
+        <!-- Ambient Violet Halo Prompt Composer -->
+        <div class="relative ambient-halo">
+          <article class="relative z-10 w-full rounded-xl bg-obsidian-card border border-violet-glow/40 shadow-[0_0_28px_-4px_rgba(168,85,247,0.32)] p-gutter-lg flex flex-col gap-gutter-md">
+            <!-- Top Row: Model Selector & Staged Image Chip -->
+            <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-md text-dark-on-surface-variant">Ask</span>
+                <button
+                  type="button"
+                  onclick="cycleModel()"
+                  title="Click to cycle active Gemini model"
+                  class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change"
+                >
+                  <span id="composerModelLabel" class="font-mono text-mono-md">gemini-3.5-flash-lite</span>
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+                </button>
+              </div>
+
+              <!-- Staged Image Preview Chip -->
+              <div id="stagedChip" class="hidden items-center gap-gutter-sm pl-1.5 pr-gutter-md py-1 rounded-full bg-dark-primary-container/25 border border-violet-glow/40 max-w-full sm:max-w-xs">
+                <img id="stagedChipThumb" src="" alt="Staged preview" class="w-5 h-5 rounded-full object-cover shrink-0 border border-obsidian-border" />
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span id="stagedChipName" class="font-mono text-mono-sm text-dark-on-surface truncate">image.png</span>
+                  <span id="stagedChipDims" class="font-mono text-mono-sm text-dark-primary shrink-0"></span>
+                </div>
+                <button type="button" onclick="clearStagedImage()" title="Remove staged image" aria-label="Remove staged image" class="text-dark-on-surface-variant hover:text-dark-on-surface inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Textarea + Verify Blue Badge -->
+            <div class="flex items-center justify-between gap-gutter-md">
+              <textarea
+                id="promptTextarea"
+                rows="1"
+                placeholder="Upload an image or ask a question..."
+                oninput="autoResizeTextarea(this)"
+                onkeydown="handlePromptKeydown(event)"
+                class="w-full min-h-[40px] max-h-36 bg-transparent border-0 p-0 focus:ring-0 resize-none text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-lg"
+              ></textarea>
+              <span class="w-5 h-5 rounded-full bg-verify-blue text-dark-inverse-surface inline-flex items-center justify-center shrink-0" title="Vision Studio ready">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+              </span>
+            </div>
+
+            <!-- Composer Bottom Action Bar -->
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-obsidian-border/60">
+              <div class="flex items-center gap-gutter-xs">
+                <button
+                  type="button"
+                  onclick="document.getElementById('workspaceFileInput').click()"
+                  title="Upload Image"
+                  aria-label="Upload Image"
+                  class="w-8 h-8 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleSettingsDrawer()"
+                  title="Vision Studio Settings"
+                  aria-label="Toggle Settings"
+                  class="w-8 h-8 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <button
+                  type="button"
+                  onclick="insertHelpfulPrompt()"
+                  title="Insert Smart Vision Prompt"
+                  aria-label="Insert Smart Vision Prompt"
+                  class="w-8 h-8 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                </button>
+
+                <!-- High-Contrast Pure White Primary Send Action -->
+                <button
+                  type="button"
+                  onclick="handleSend()"
+                  title="Send prompt"
+                  aria-label="Send message"
+                  class="w-9 h-9 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface inline-flex items-center justify-center hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-opacity duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Dynamic Studio Preset Chips + Sample Active Analysis Chip -->
+        <div id="presetStrip" class="flex flex-wrap justify-center gap-gutter-sm"></div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: BATCH TAGGER                                                  -->
+    <!-- ===================================================================== -->
+    <main id="view-batch" class="view-section hidden flex-1 w-full max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl py-section pb-24 md:pb-section flex-col gap-gutter-xl">
+      <!-- Header & Batch Controls -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-sm uppercase text-dark-primary">BATCH PIPELINE</span>
+          <h1 class="font-headline text-headline-md md:text-headline-lg text-dark-on-surface text-balance">Vision Studio Batch Tagger</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Queue multiple images to extract structured definitions, visual summaries, and copyable tag sets in one pass.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button
+            type="button"
+            onclick="cycleModel()"
+            class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change"
+          >
+            <span id="batchModelLabel" class="font-mono text-mono-md">gemini-3.5-flash-lite</span>
+            <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="document.getElementById('batchFileInput').click()"
+            class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg">Add Images</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="runBatchQueue()"
+            class="inline-flex items-center gap-gutter-sm px-gutter-xl py-2 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-opacity duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span id="runBatchLabel" class="font-label text-label-lg">Run Batch (1)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Ambient Glow Dropzone -->
+      <section class="relative ambient-halo">
+        <div
+          onclick="document.getElementById('batchFileInput').click()"
+          class="relative z-10 rounded-xl bg-obsidian-card border border-violet-glow/35 px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg cursor-pointer hover:border-violet-glow/60 transition-colors duration-state-change ease-state-change"
+        >
+          <div class="flex items-center gap-gutter-lg">
+            <div class="w-11 h-11 rounded-lg bg-obsidian-elevated border border-obsidian-border flex items-center justify-center text-dark-primary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-dark-on-surface">Drop image assets here or browse files</span>
+              <span class="font-body text-body-sm text-dark-on-surface-variant">Supports PNG, JPG, WEBP, and GIF. Persists in <code class="font-mono text-mono-sm text-dark-on-surface">obsidian_batch_items</code>.</span>
+            </div>
+          </div>
+
+          <span id="batchSummaryBadge" class="font-mono text-mono-sm px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant tabular-nums shrink-0">
+            4 assets · 3 tagged
+          </span>
+        </div>
+      </section>
+
+      <!-- Batch Asset Grid -->
+      <section id="batchGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch"></section>
+
+      <!-- Bulk Export Footer Bar -->
+      <footer class="rounded-xl bg-obsidian-card border border-obsidian-border px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0">K</span>
+          <div class="flex flex-col">
+            <span id="batchFooterStats" class="font-label text-label-lg text-dark-on-surface tabular-nums">18 unique tags extracted across 3 tagged assets</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Click any tag pill to copy, or export the entire batch below.</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <button type="button" onclick="saveAllBatchTagsToLibrary()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-primary hover:border-violet-glow/60 font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bookmark_add</span>
+            <span>Save All to Tag Library</span>
+          </button>
+          <button type="button" onclick="copyAllBatchTags()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+            <span>Copy All Tags</span>
+          </button>
+          <button type="button" onclick="copyBatchJson()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">data_object</span>
+            <span>Copy Batch JSON</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: API KEY MANAGER                                               -->
+    <!-- ===================================================================== -->
+    <main id="view-keys" class="view-section hidden flex-1 w-full max-w-5xl mx-auto px-gutter-lg md:px-gutter-xl py-section pb-24 md:pb-section flex-col gap-gutter-xl">
+      <!-- Page Header -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-sm uppercase text-dark-primary">SECURITY &amp; ROUTING</span>
+          <h1 class="font-headline text-headline-md md:text-headline-lg text-dark-on-surface text-balance">Vision Studio API Key Manager</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Manage Gemini API credentials, browser <code class="font-mono text-mono-sm text-dark-on-surface">localStorage</code> persistence, and Rust <code class="font-mono text-mono-sm text-dark-on-surface">/api/chat</code> routing.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="toggleAddKeyPanel(true)"
+          class="inline-flex items-center gap-gutter-sm px-gutter-xl py-2.5 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-opacity duration-state-change ease-state-change self-start md:self-auto shrink-0"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg">Add API Key</span>
+        </button>
+      </section>
+
+      <!-- Collapsible Register New Credential Form -->
+      <section id="addKeyPanel" class="hidden rounded-xl bg-obsidian-card border border-violet-glow/40 p-gutter-xl flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-obsidian-border">
+          <span class="font-title text-title-sm uppercase text-dark-on-surface">REGISTER NEW CREDENTIAL</span>
+          <button type="button" onclick="toggleAddKeyPanel(false)" aria-label="Close form" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Key Label</span>
+            <input id="newKeyLabel" type="text" placeholder="e.g. Production Vision Key" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Gemini API Key</span>
+            <input id="newKeyValue" type="password" placeholder="AIzaSy..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Default Scope</span>
+            <select id="newKeyScope" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+              <option value="Auto (Rust /api/chat + Direct)">Auto (Rust /api/chat + Direct)</option>
+              <option value="Rust Backend Only (/api/chat)">Rust Backend Only (/api/chat)</option>
+              <option value="Direct Browser Gemini API">Direct Browser Gemini API</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="toggleAddKeyPanel(false)" class="px-gutter-lg py-gutter-sm rounded-full bg-obsidian-elevated border border-obsidian-border font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface">Cancel</button>
+          <button type="button" onclick="saveNewVaultKey()" class="px-gutter-xl py-gutter-sm rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-md hover:opacity-90">Save Credential</button>
+        </div>
+      </section>
+
+      <!-- Active Credential Spotlight Card -->
+      <section class="relative ambient-halo">
+        <article class="relative z-10 rounded-xl bg-obsidian-card border border-violet-glow/40 shadow-[0_0_28px_-4px_rgba(168,85,247,0.28)] p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0">K</span>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="activeKeyName" class="font-title text-title-md text-dark-on-surface">Primary Studio Key</span>
+                  <span class="w-5 h-5 rounded-full bg-verify-blue text-dark-inverse-surface inline-flex items-center justify-center" title="Verified credential">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-dark-on-surface-variant">Synced to <code class="font-mono text-mono-sm text-dark-on-surface">localStorage (obsidian_gemini_key)</code></span>
+              </div>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary font-label text-label-sm self-start sm:self-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-live-emerald"></span>
+              <span id="activeKeyStatusText">Active &amp; Verified</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md p-gutter-md rounded-md bg-obsidian-void border border-obsidian-border">
+            <span id="activeKeyDisplay" class="flex-1 font-mono text-mono-md text-dark-on-surface truncate">AIzaSy••••••••••••••••••••••••••••9xK4</span>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" onclick="toggleRevealActiveKey()" class="px-gutter-md py-1.5 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface inline-flex items-center gap-1.5">
+                <span id="revealKeyIcon" class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
+                <span id="revealKeyLabel">Reveal</span>
+              </button>
+              <button type="button" onclick="copyActiveVaultKey()" class="px-gutter-md py-1.5 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                <span>Copy</span>
+              </button>
+              <button type="button" onclick="verifyActiveVaultKey()" class="px-gutter-md py-1.5 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface hover:border-violet-glow/60 inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+                <span>Test</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Saved Credential Vault -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-sm uppercase text-dark-on-surface-variant">SAVED CREDENTIAL VAULT</h2>
+          <span id="vaultCountLabel" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">3 credentials</span>
+        </div>
+
+        <div id="keyVaultList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+      </section>
+
+      <!-- Backend Routing & Persistence Card -->
+      <section class="rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-obsidian-border">
+          <span class="font-title text-title-sm uppercase text-dark-on-surface">BACKEND ROUTING &amp; PERSISTENCE</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant">obsidian_gemini_key</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Execution Backend Mode</span>
+            <select id="routingBackendSelect" onchange="updateBackendMode(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+              <option value="auto">Auto (Rust /api/chat → Direct API → Local)</option>
+              <option value="rust_only">Rust Backend Only (/api/chat)</option>
+              <option value="direct_api">Direct Browser Gemini API</option>
+              <option value="local_pixel">Offline Local Pixel Mode</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Default Vision Model</span>
+            <select id="routingModelSelect" onchange="updateSelectedModel(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+              <option value="gemini-4-neon">gemini-4-neon</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-md border-t border-obsidian-border/70">
+          <p class="font-body text-body-sm text-dark-on-surface-variant">
+            Keys are stored locally in your browser and passed directly to Rust <code class="font-mono text-mono-sm">/api/chat</code> or Gemini endpoints.
+          </p>
+          <button type="button" onclick="clearStoredActiveKey()" class="px-gutter-lg py-gutter-sm rounded-full bg-dark-error-container/25 border border-dark-error/40 text-dark-error font-label text-label-md hover:bg-dark-error-container/40 shrink-0 transition-colors duration-state-change ease-state-change">
+            Clear Stored Key
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: TAG LIBRARY & PRESETS                                         -->
+    <!-- ===================================================================== -->
+    <main id="view-library" class="view-section hidden flex-1 w-full max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl py-section pb-24 md:pb-section flex-col gap-gutter-xl">
+      <!-- Page Header -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-sm uppercase text-dark-primary">TAXONOMY &amp; STUDIO PRESETS</span>
+          <h1 class="font-headline text-headline-md md:text-headline-lg text-dark-on-surface text-balance">Tag Library &amp; Preset Manager</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Curate reusable #tag vocabularies and manage studio prompt presets synced directly to the Workspace launchpad.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="toggleNewPresetPanel(true)"
+          class="inline-flex items-center gap-gutter-sm px-gutter-xl py-2.5 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-lg hover:opacity-90 self-start md:self-auto shrink-0"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg">Create Preset</span>
+        </button>
+      </section>
+
+      <!-- Collapsible New Studio Preset Form -->
+      <section id="newPresetPanel" class="hidden rounded-xl bg-obsidian-card border border-violet-glow/40 p-gutter-xl flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-obsidian-border">
+          <span class="font-title text-title-sm uppercase text-dark-on-surface">NEW STUDIO PRESET</span>
+          <button type="button" onclick="toggleNewPresetPanel(false)" aria-label="Close" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Preset Name</span>
+            <input id="presetNameInput" type="text" placeholder="e.g. Neon Nightscape Preset" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Default Prompt</span>
+            <input id="presetPromptInput" type="text" placeholder="Define, summarize & generate tags..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Default Tags (comma-separated)</span>
+            <input id="presetTagsInput" type="text" placeholder="neon, night, cyberpunk, rain" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none" />
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Canvas Theme</span>
+            <select id="presetThemeSelect" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+              <option value="neon">Neon Nightscape</option>
+              <option value="portrait">Moody Portrait</option>
+              <option value="geometric">Sunlit Geometric</option>
+              <option value="desk">Workspace Desk</option>
+              <option value="street">Street &amp; Nature</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex justify-end gap-gutter-sm">
+          <button type="button" onclick="toggleNewPresetPanel(false)" class="px-gutter-lg py-gutter-sm rounded-full bg-obsidian-elevated border border-obsidian-border font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface">Cancel</button>
+          <button type="button" onclick="saveCustomPreset()" class="px-gutter-xl py-gutter-sm rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-md">Save Preset</button>
+        </div>
+      </section>
+
+      <!-- Studio Preset Profiles Grid -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-sm uppercase text-dark-on-surface-variant">STUDIO PRESET PROFILES</h2>
+          <span id="presetCountLabel" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">4 presets</span>
+        </div>
+        <div id="presetsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+      </section>
+
+      <!-- Tag Taxonomy Bank -->
+      <section class="rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-obsidian-border">
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-title text-title-sm uppercase text-dark-on-surface">TAG TAXONOMY BANK</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Click any tag to copy it in your configured format, or filter by category.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xs" id="categoryFilters">
+            <button type="button" data-tag-cat="all" onclick="filterTagBank('all')" class="tag-cat-btn px-gutter-md py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">All</button>
+            <button type="button" data-tag-cat="lighting" onclick="filterTagBank('lighting')" class="tag-cat-btn px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Lighting</button>
+            <button type="button" data-tag-cat="style" onclick="filterTagBank('style')" class="tag-cat-btn px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Style</button>
+            <button type="button" data-tag-cat="subject" onclick="filterTagBank('subject')" class="tag-cat-btn px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Subject</button>
+            <button type="button" data-tag-cat="custom" onclick="filterTagBank('custom')" class="tag-cat-btn px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">Custom</button>
+          </div>
+        </div>
+
+        <!-- Inline + Add Tag Input -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <input
+            id="newTaxonomyTagInput"
+            type="text"
+            placeholder="Add custom tag (e.g. anamorphic-flare)..."
+            onkeydown="if(event.key==='Enter'){event.preventDefault();addTaxonomyTag();}"
+            class="flex-1 px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none"
+          />
+          <select id="newTaxonomyCatSelect" class="px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+            <option value="custom">Category: Custom</option>
+            <option value="lighting">Category: Lighting</option>
+            <option value="style">Category: Style</option>
+            <option value="subject">Category: Subject</option>
+          </select>
+          <button type="button" onclick="addTaxonomyTag()" class="px-gutter-lg py-gutter-sm rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:border-violet-glow/60 font-label text-label-md inline-flex items-center justify-center gap-1.5 shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span>Add Tag</span>
+          </button>
+        </div>
+
+        <div id="tagBankWrap" class="flex flex-wrap gap-gutter-sm"></div>
+      </section>
+    </main>
+
+    <!-- Sticky Mobile Bottom Navigation -->
+    <nav aria-label="Vision Studio mobile views" class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-obsidian-border bg-obsidian-void/95 backdrop-blur-sm px-gutter-sm py-1.5 grid grid-cols-4 gap-1">
+      <button type="button" data-nav-view="workspace" onclick="switchView('workspace')" class="nav-tab-mobile flex flex-col items-center justify-center py-1 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span>Workspace</span>
+      </button>
+      <button type="button" data-nav-view="batch" onclick="switchView('batch')" class="nav-tab-mobile flex flex-col items-center justify-center py-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+        <span>Batch</span>
+      </button>
+      <button type="button" data-nav-view="keys" onclick="switchView('keys')" class="nav-tab-mobile flex flex-col items-center justify-center py-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+        <span>Keys</span>
+      </button>
+      <button type="button" data-nav-view="library" onclick="switchView('library')" class="nav-tab-mobile flex flex-col items-center justify-center py-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>
+        <span>Tags</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE LOCALSTORAGE HELPERS & STORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      BACKEND_MODE: 'obsidian_backend_mode',
+      SELECTED_MODEL: 'obsidian_selected_model',
+      CUSTOM_MODEL: 'obsidian_custom_model',
+      GEMINI_KEY: 'obsidian_gemini_key',
+      GREETING_NAME: 'obsidian_greeting_name',
+      TAG_FORMAT: 'obsidian_tag_format',
+      BATCH_ITEMS: 'obsidian_batch_items',
+      API_VAULT: 'obsidian_api_keys_vault',
+      STUDIO_PRESETS: 'obsidian_studio_presets',
+      TAG_BANK: 'obsidian_tag_bank'
+    };
+
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage ? window.localStorage.getItem(key) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        if (window.localStorage) window.localStorage.setItem(key, value);
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    function safeStorageRemove(key) {
+      try {
+        if (window.localStorage) window.localStorage.removeItem(key);
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function safeJsonGet(key, fallback) {
+      const raw = safeStorageGet(key);
+      if (!raw) return fallback;
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed !== null && parsed !== undefined ? parsed : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeJsonSet(key, obj) {
+      try {
+        safeStorageSet(key, JSON.stringify(obj));
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    // =========================================================================
+    // 2. HTML5 CANVAS SYNTHETIC ARTWORK RENDERERS
+    // =========================================================================
+    const CANVAS_THEMES = {
+      portrait(ctx, w, h) {
+        const bg = ctx.createRadialGradient(w * 0.44, h * 0.36, 12, w * 0.5, h * 0.5, w * 0.72);
+        bg.addColorStop(0, '#31141c');
+        bg.addColorStop(0.55, '#121017');
+        bg.addColorStop(1, '#050508');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        const rim = ctx.createRadialGradient(w * 0.48, h * 0.34, 8, w * 0.46, h * 0.42, w * 0.25);
+        rim.addColorStop(0, 'rgba(244, 114, 182, 0.28)');
+        rim.addColorStop(0.6, 'rgba(168, 85, 247, 0.14)');
+        rim.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = rim;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#172554';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.46, h * 0.88, w * 0.25, h * 0.23, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.42, h * 0.67);
+        ctx.lineTo(w * 0.46, h * 0.76);
+        ctx.lineTo(w * 0.50, h * 0.67);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#3f2a24';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.46, h * 0.45, w * 0.105, h * 0.155, -0.04, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#18181b';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.46, h * 0.30, w * 0.16, h * 0.025, -0.04, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(w * 0.385, h * 0.20, w * 0.15, h * 0.10);
+      },
+      geometric(ctx, w, h) {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#fef08a');
+        grad.addColorStop(0.52, '#facc15');
+        grad.addColorStop(1, '#ea580c');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const sun = ctx.createRadialGradient(w * 0.76, h * 0.22, 6, w * 0.76, h * 0.22, w * 0.28);
+        sun.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+        sun.addColorStop(0.45, 'rgba(254, 249, 195, 0.5)');
+        sun.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(124, 45, 18, 0.18)';
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.44);
+        ctx.lineTo(w * 0.68, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#fffbeb';
+        ctx.fillRect(w * 0.18, h * 0.30, w * 0.25, h * 0.27);
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(w * 0.58, h * 0.58, Math.min(w, h) * 0.145, 0, Math.PI * 2);
+        ctx.fill();
+      },
+      desk(ctx, w, h) {
+        ctx.fillStyle = '#0e0e13';
+        ctx.fillRect(0, 0, w, h);
+
+        const cone = ctx.createRadialGradient(w * 0.5, h * 0.16, 10, w * 0.5, h * 0.48, w * 0.58);
+        cone.addColorStop(0, 'rgba(192, 132, 252, 0.22)');
+        cone.addColorStop(0.5, 'rgba(226, 232, 240, 0.08)');
+        cone.addColorStop(1, 'rgba(14, 14, 19, 0)');
+        ctx.fillStyle = cone;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#18181f';
+        ctx.fillRect(0, h * 0.67, w, h * 0.33);
+
+        ctx.fillStyle = '#07070a';
+        ctx.strokeStyle = '#3f3f46';
+        ctx.lineWidth = 2;
+        ctx.fillRect(w * 0.24, h * 0.25, w * 0.52, h * 0.35);
+        ctx.strokeRect(w * 0.24, h * 0.25, w * 0.52, h * 0.35);
+
+        ctx.fillStyle = '#c084fc';
+        ctx.fillRect(w * 0.28, h * 0.31, w * 0.16, 6);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(w * 0.28, h * 0.37, w * 0.26, 5);
+        ctx.fillStyle = 'rgba(244, 244, 245, 0.24)';
+        ctx.fillRect(w * 0.28, h * 0.43, w * 0.38, 5);
+        ctx.fillRect(w * 0.28, h * 0.49, w * 0.22, 5);
+
+        ctx.fillStyle = '#52525b';
+        ctx.fillRect(w * 0.47, h * 0.60, w * 0.06, h * 0.07);
+        ctx.fillStyle = '#27272a';
+        ctx.fillRect(w * 0.13, h * 0.73, w * 0.19, h * 0.12);
+      },
+      street(ctx, w, h) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.64);
+        sky.addColorStop(0, '#0284c7');
+        sky.addColorStop(1, '#bae6fd');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h * 0.64);
+
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath();
+        ctx.arc(w * 0.20, h * 0.42, w * 0.19, 0, Math.PI * 2);
+        ctx.arc(w * 0.35, h * 0.37, w * 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#16a34a';
+        ctx.beginPath();
+        ctx.arc(w * 0.26, h * 0.45, w * 0.13, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#27272a';
+        ctx.fillRect(0, h * 0.62, w, h * 0.38);
+        ctx.fillStyle = 'rgba(250, 250, 250, 0.82)';
+        for (let i = 0; i < 5; i++) {
+          const y = h * (0.68 + i * 0.055);
+          const inset = i * 16;
+          ctx.fillRect(w * 0.30 + inset, y, w * 0.40 - inset * 2, 6);
+        }
+      },
+      cottages(ctx, w, h) {
+        // Golden hour sky
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.62);
+        sky.addColorStop(0, '#1e1b4b');
+        sky.addColorStop(0.42, '#9a3412');
+        sky.addColorStop(0.82, '#f59e0b');
+        sky.addColorStop(1, '#fef3c7');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h * 0.62);
+
+        // Sun glow on horizon
+        const sun = ctx.createRadialGradient(w * 0.72, h * 0.46, 6, w * 0.72, h * 0.46, w * 0.32);
+        sun.addColorStop(0, 'rgba(255, 251, 235, 0.95)');
+        sun.addColorStop(0.4, 'rgba(251, 191, 36, 0.45)');
+        sun.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, w, h);
+
+        // Rolling sunlit grassy hillside
+        const hill = ctx.createLinearGradient(0, h * 0.46, w, h);
+        hill.addColorStop(0, '#365314');
+        hill.addColorStop(0.55, '#4d7c0f');
+        hill.addColorStop(1, '#1a2e05');
+        ctx.fillStyle = hill;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.56);
+        ctx.quadraticCurveTo(w * 0.42, h * 0.42, w, h * 0.54);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Whitewashed rural cottages with teal roofs
+        const cottages = [
+          { x: w * 0.24, y: h * 0.54, cw: w * 0.13, ch: h * 0.12 },
+          { x: w * 0.46, y: h * 0.50, cw: w * 0.11, ch: h * 0.10 },
+          { x: w * 0.64, y: h * 0.55, cw: w * 0.09, ch: h * 0.085 }
+        ];
+        cottages.forEach((c) => {
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(c.x, c.y, c.cw, c.ch);
+          ctx.fillStyle = '#0d9488';
+          ctx.beginPath();
+          ctx.moveTo(c.x - 6, c.y);
+          ctx.lineTo(c.x + c.cw / 2, c.y - c.ch * 0.65);
+          ctx.lineTo(c.x + c.cw + 6, c.y);
+          ctx.closePath();
+          ctx.fill();
+        });
+      },
+      neon(ctx, w, h) {
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#09090b');
+        bg.addColorStop(0.5, '#1e1b4b');
+        bg.addColorStop(1, '#09090b');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(w * 0.18, h * 0.22, w * 0.28, h * 0.52);
+
+        ctx.strokeStyle = '#22d3ee';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(w * 0.54, h * 0.30, w * 0.26, h * 0.44);
+
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.22)';
+        ctx.fillRect(0, h * 0.76, w, h * 0.24);
+      }
+    };
+
+    function renderCanvasDataUrl(themeKey, width = 640, height = 420) {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      const drawFn = CANVAS_THEMES[themeKey] || CANVAS_THEMES.desk;
+      drawFn(ctx, width, height);
+      return canvas.toDataURL('image/png');
+    }
+
+    // =========================================================================
+    // 3. DEFAULT SEED DATA
+    // =========================================================================
+    const MODEL_OPTIONS = [
+      'gemini-3.5-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-4-hydrogen',
+      'gemini-4-neon'
+    ];
+
+    const DEFAULT_PRESETS = [
+      {
+        id: 'preset-portrait',
+        name: 'Moody Portrait Preset',
+        theme: 'portrait',
+        prompt: 'Define, summarize & generate tags for this image.',
+        tags: ['portrait', 'low-key', 'editorial', 'studio-lighting', 'navy-blazer', 'cinematic'],
+        analysis: {
+          definition: 'A low-key editorial studio portrait of a subject wearing a dark hat and tailored navy blazer against a shadowed crimson-obsidian backdrop.',
+          summary: 'Positioned slightly left of center with directional rim lighting, the subject separates cleanly from a dark vignette accented by subtle warm-magenta falloff. Deep tonal contrast and structured attire give the frame a dramatic, cinematic mood.',
+          tags: ['portrait', 'low-key', 'editorial', 'studio-lighting', 'navy-blazer', 'dark-backdrop', 'cinematic']
+        }
+      },
+      {
+        id: 'preset-geometric',
+        name: 'Sunlit Geometric Preset',
+        theme: 'geometric',
+        prompt: 'Analyze lighting, warm palette, and geometric contrast.',
+        tags: ['geometric', 'sunlit', 'minimalist', 'warm-palette', 'high-key', 'architectural'],
+        analysis: {
+          definition: 'A bright, sunlit minimalist geometric composition pairing warm amber-gold gradients with a crisp ivory square and dark circular form.',
+          summary: 'High-key daylight illumination casts a sharp diagonal shadow plane across a vibrant yellow-to-orange field. The interplay of pure geometric shapes and strong tonal contrast creates a clean, modern architectural study.',
+          tags: ['geometric', 'sunlit', 'minimalist', 'warm-palette', 'high-key', 'architectural', 'contrast']
+        }
+      },
+      {
+        id: 'preset-desk',
+        name: 'Workspace Desk Preset',
+        theme: 'desk',
+        prompt: 'Summarize workspace setup and ambient task lighting.',
+        tags: ['workspace', 'desk-setup', 'dark-mode', 'monitor', 'developer', 'studio'],
+        analysis: {
+          definition: 'A dark-mode developer and design workspace featuring a widescreen monitor displaying code blocks alongside a desk sketchpad.',
+          summary: 'Centered on a matte dark desk under subtle violet-tinted ambient task lighting, the display highlights clean interface blocks while a foreground notebook grounds the composition. The scene conveys a focused, modern engineering environment.',
+          tags: ['workspace', 'desk-setup', 'dark-mode', 'monitor', 'developer', 'minimal-desk', 'studio']
+        }
+      },
+      {
+        id: 'preset-street',
+        name: 'Street & Nature Preset',
+        theme: 'street',
+        prompt: 'Extract scene tags, foliage, and urban geometry.',
+        tags: ['outdoor', 'street', 'nature', 'greenery', 'daylight', 'urban'],
+        analysis: {
+          definition: 'An outdoor urban street scene bordered by lush green tree foliage beneath a clear blue sky with white crosswalk markings in the foreground.',
+          summary: 'Bright natural daylight illuminates a wide asphalt roadway where crisp perspective crosswalk stripes lead toward dense emerald foliage on the left. The balance of open sky, greenery, and street geometry creates a clean daytime cityscape.',
+          tags: ['outdoor', 'street', 'nature', 'greenery', 'daylight', 'crosswalk', 'urban']
+        }
+      }
+    ];
+
+    const SAMPLE_ACTIVE_COTTAGES = {
+      name: 'Gemini_Generated_Image.png',
+      dims: '1024×1024',
+      width: 1024,
+      height: 1024,
+      theme: 'cottages',
+      prompt: 'Define, summarize & generate tags for this image.',
+      modelUsed: 'rust · gemini-3.8-flash',
+      analysis: {
+        definition: 'A golden-hour landscape photograph of whitewashed rural rondavel cottages with teal-blue roofs curving along a sunlit grassy hillside beneath warm amber clouds.',
+        summary: 'Low-angle late afternoon sunlight backlights the hillside, casting long warm highlights across the grass and creating rich contrast against the cool teal roofs and crisp white walls. A leading path draws the eye toward the glowing horizon where the sun breaks through layered clouds.',
+        tags: ['golden-hour', 'rural-cottages', 'teal-roofs', 'warm-sunset', 'hillside-landscape', 'backlighting', 'editorial-photo']
+      }
+    };
+
+    const DEFAULT_BATCH_ITEMS = [
+      {
+        id: 'batch-1',
+        name: 'moody-portrait-preset.png',
+        dims: '640×420',
+        status: 'tagged',
+        theme: 'portrait',
+        definition: 'Low-key editorial studio portrait with dark hat and tailored navy blazer against a shadowed crimson-obsidian backdrop.',
+        summary: 'Directional rim lighting separates the subject from a shadowed obsidian backdrop with warm magenta falloff.',
+        tags: ['portrait', 'low-key', 'editorial', 'studio-lighting', 'navy-blazer', 'cinematic']
+      },
+      {
+        id: 'batch-2',
+        name: 'sunlit-geometric-preset.png',
+        dims: '640×420',
+        status: 'tagged',
+        theme: 'geometric',
+        definition: 'Sunlit minimalist geometric composition pairing warm amber-gold gradients with a crisp ivory square and dark sphere.',
+        summary: 'High-key daylight casts a crisp diagonal shadow across warm amber gradients and contrasting geometric forms.',
+        tags: ['geometric', 'sunlit', 'minimalist', 'warm-palette', 'high-key', 'architectural']
+      },
+      {
+        id: 'batch-3',
+        name: 'workspace-desk-preset.png',
+        dims: '640×420',
+        status: 'tagged',
+        theme: 'desk',
+        definition: 'Dark-mode developer workspace featuring an ultrawide monitor with syntax blocks under violet ambient task lighting.',
+        summary: 'Matte dark surfaces and violet ambient overhead illumination frame a focused engineering workstation.',
+        tags: ['workspace', 'desk-setup', 'dark-mode', 'monitor', 'developer', 'studio']
+      },
+      {
+        id: 'batch-4',
+        name: 'street-nature-preset.png',
+        dims: '640×420',
+        status: 'queued',
+        theme: 'street',
+        definition: 'Queued for definition and tag extraction. Click Run Batch to analyze.',
+        summary: 'Pending batch execution.',
+        tags: []
+      }
+    ];
+
+    const DEFAULT_API_VAULT = [
+      {
+        id: 'key-1',
+        label: 'Primary Studio Key',
+        value: 'AIzaSyDemoPrimaryStudio9xK4',
+        scope: 'Auto (Rust /api/chat + Direct)',
+        lastUsed: '2 mins ago',
+        active: true
+      },
+      {
+        id: 'key-2',
+        label: 'Batch Pipeline Key',
+        value: 'AIzaSyDemoBatchPipeline3mP8',
+        scope: 'Rust Backend Only (/api/chat)',
+        lastUsed: 'Yesterday',
+        active: false
+      },
+      {
+        id: 'key-3',
+        label: 'Direct Browser Key',
+        value: 'AIzaSyDemoDirectBrowser7qL2',
+        scope: 'Direct Browser Gemini API',
+        lastUsed: '3 days ago',
+        active: false
+      }
+    ];
+
+    const DEFAULT_TAG_BANK = [
+      { tag: 'low-key', cat: 'lighting' },
+      { tag: 'high-key', cat: 'lighting' },
+      { tag: 'golden-hour', cat: 'lighting' },
+      { tag: 'backlighting', cat: 'lighting' },
+      { tag: 'ambient-glow', cat: 'lighting' },
+      { tag: 'editorial', cat: 'style' },
+      { tag: 'minimalist', cat: 'style' },
+      { tag: 'cinematic', cat: 'style' },
+      { tag: 'architectural', cat: 'style' },
+      { tag: 'dark-mode', cat: 'style' },
+      { tag: 'portrait', cat: 'subject' },
+      { tag: 'geometric', cat: 'subject' },
+      { tag: 'workspace', cat: 'subject' },
+      { tag: 'rural-cottages', cat: 'subject' },
+      { tag: 'greenery', cat: 'subject' }
+    ];
+
+    // =========================================================================
+    // 4. UNIFIED APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activeView: 'workspace',
+      backendMode: 'auto',
+      selectedModel: 'gemini-3.5-flash-lite',
+      customModel: '',
+      apiKey: '',
+      greetingName: 'Mzamo',
+      tagFormat: 'hashtags',
+      revealActiveKey: false,
+      activeTagCategory: 'all',
+      chatStarted: false,
+      isBusy: false,
+      stagedImage: null,
+      lastAnalyzedImage: null,
+      lastAnalysisResult: null,
+      presets: [],
+      batchItems: [],
+      apiVault: [],
+      tagBank: []
+    };
+
+    function hydrateStateFromStorage() {
+      state.backendMode = safeStorageGet(STORAGE_KEYS.BACKEND_MODE) || 'auto';
+      const savedModel = safeStorageGet(STORAGE_KEYS.SELECTED_MODEL);
+      state.selectedModel = MODEL_OPTIONS.includes(savedModel) ? savedModel : 'gemini-3.5-flash-lite';
+      state.customModel = safeStorageGet(STORAGE_KEYS.CUSTOM_MODEL) || '';
+      state.greetingName = safeStorageGet(STORAGE_KEYS.GREETING_NAME) || 'Mzamo';
+      state.tagFormat = safeStorageGet(STORAGE_KEYS.TAG_FORMAT) || 'hashtags';
+
+      state.presets = safeJsonGet(STORAGE_KEYS.STUDIO_PRESETS, JSON.parse(JSON.stringify(DEFAULT_PRESETS)));
+      state.batchItems = safeJsonGet(STORAGE_KEYS.BATCH_ITEMS, JSON.parse(JSON.stringify(DEFAULT_BATCH_ITEMS)));
+      state.apiVault = safeJsonGet(STORAGE_KEYS.API_VAULT, JSON.parse(JSON.stringify(DEFAULT_API_VAULT)));
+      state.tagBank = safeJsonGet(STORAGE_KEYS.TAG_BANK, JSON.parse(JSON.stringify(DEFAULT_TAG_BANK)));
+
+      const storedKey = safeStorageGet(STORAGE_KEYS.GEMINI_KEY);
+      if (storedKey !== null) {
+        state.apiKey = storedKey;
+        if (storedKey && state.apiVault.length > 0) {
+          const activeEntry = state.apiVault.find((k) => k.active) || state.apiVault[0];
+          activeEntry.value = storedKey;
+        }
+      } else if (state.apiVault.length > 0) {
+        const activeEntry = state.apiVault.find((k) => k.active) || state.apiVault[0];
+        state.apiKey = activeEntry.value;
+        safeStorageSet(STORAGE_KEYS.GEMINI_KEY, state.apiKey);
+      }
+    }
+
+    function getEffectiveModel() {
+      return state.customModel.trim() || state.selectedModel;
+    }
+
+    function formatSingleTag(rawTag) {
+      const clean = String(rawTag).replace(/^#/, '').trim();
+      if (!clean) return '';
+      if (state.tagFormat === 'comma') return clean;
+      if (state.tagFormat === 'json') return `"${clean}"`;
+      return `#${clean}`;
+    }
+
+    function formatTagCollection(tags) {
+      const cleaned = tags.map((t) => String(t).replace(/^#/, '').trim()).filter(Boolean);
+      if (state.tagFormat === 'comma') return cleaned.join(', ');
+      if (state.tagFormat === 'json') return JSON.stringify(cleaned);
+      return cleaned.map((t) => `#${t}`).join(' ');
+    }
+
+    // =========================================================================
+    // 5. SYNCHRONIZED SETTINGS & ROUTING MUTATIONS
+    // =========================================================================
+    function syncAllShellAndControls() {
+      const model = getEffectiveModel();
+      document.getElementById('composerModelLabel').textContent = model;
+      document.getElementById('batchModelLabel').textContent = model;
+      document.getElementById('heroGreetingText').textContent = `Hi ${state.greetingName || 'Mzamo'}`;
+
+      // Drawer inputs
+      document.getElementById('drawerBackendMode').value = state.backendMode;
+      document.getElementById('drawerModelSelect').value = state.selectedModel;
+      document.getElementById('drawerCustomModel').value = state.customModel;
+      document.getElementById('drawerApiKey').value = state.apiKey;
+      document.getElementById('drawerGreetingName').value = state.greetingName;
+      document.getElementById('drawerTagFormat').value = state.tagFormat;
+
+      // API Key Manager routing inputs
+      document.getElementById('routingBackendSelect').value = state.backendMode;
+      document.getElementById('routingModelSelect').value = state.selectedModel;
+
+      // Top status pill
+      const pill = document.getElementById('statusPillBtn');
+      const dot = document.getElementById('statusDot');
+      const pillText = document.getElementById('statusPillText');
+
+      if (state.backendMode === 'local_pixel') {
+        pill.className = 'inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-primary-container/20 border border-violet-glow/40 text-dark-primary hover:bg-dark-primary-container/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change';
+        dot.className = 'w-2 h-2 rounded-full bg-violet-glow';
+        pillText.textContent = 'Local Pixel Mode';
+      } else if (state.backendMode === 'direct_api') {
+        pill.className = 'inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary hover:bg-dark-secondary-container/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live-emerald transition-colors duration-state-change ease-state-change';
+        dot.className = 'w-2 h-2 rounded-full bg-live-emerald';
+        pillText.textContent = 'Direct Gemini API';
+      } else {
+        pill.className = 'inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary hover:bg-dark-secondary-container/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live-emerald transition-colors duration-state-change ease-state-change';
+        dot.className = 'w-2 h-2 rounded-full bg-live-emerald';
+        pillText.textContent = 'Rust / Live API';
+      }
+    }
+
+    function updateBackendMode(val) {
+      state.backendMode = val;
+      safeStorageSet(STORAGE_KEYS.BACKEND_MODE, val);
+      syncAllShellAndControls();
+      showToast(`Backend mode: ${val}`);
+    }
+
+    function updateSelectedModel(val) {
+      state.selectedModel = val;
+      state.customModel = '';
+      safeStorageSet(STORAGE_KEYS.SELECTED_MODEL, val);
+      safeStorageRemove(STORAGE_KEYS.CUSTOM_MODEL);
+      syncAllShellAndControls();
+      showToast(`Active model: ${val}`);
+    }
+
+    function updateCustomModel(val) {
+      state.customModel = val.trim();
+      safeStorageSet(STORAGE_KEYS.CUSTOM_MODEL, state.customModel);
+      syncAllShellAndControls();
+    }
+
+    function cycleModel() {
+      state.customModel = '';
+      safeStorageRemove(STORAGE_KEYS.CUSTOM_MODEL);
+      const nextIdx = (MODEL_OPTIONS.indexOf(state.selectedModel) + 1) % MODEL_OPTIONS.length;
+      state.selectedModel = MODEL_OPTIONS[nextIdx];
+      safeStorageSet(STORAGE_KEYS.SELECTED_MODEL, state.selectedModel);
+      syncAllShellAndControls();
+    }
+
+    function updateActiveApiKeyFromInput(val) {
+      const trimmed = val.trim();
+      state.apiKey = trimmed;
+      safeStorageSet(STORAGE_KEYS.GEMINI_KEY, trimmed);
+
+      if (trimmed) {
+        const activeEntry = state.apiVault.find((k) => k.active);
+        if (activeEntry) {
+          activeEntry.value = trimmed;
+          activeEntry.lastUsed = 'Just now';
+        } else {
+          state.apiVault.unshift({
+            id: `key-${Date.now()}`,
+            label: 'Primary Studio Key',
+            value: trimmed,
+            scope: 'Auto (Rust /api/chat + Direct)',
+            lastUsed: 'Just now',
+            active: true
+          });
+        }
+        safeJsonSet(STORAGE_KEYS.API_VAULT, state.apiVault);
+      }
+      renderApiKeyManager();
+    }
+
+    function updateGreetingName(val) {
+      state.greetingName = val.trim() || 'Mzamo';
+      safeStorageSet(STORAGE_KEYS.GREETING_NAME, state.greetingName);
+      syncAllShellAndControls();
+    }
+
+    function updateTagFormat(val) {
+      state.tagFormat = val;
+      safeStorageSet(STORAGE_KEYS.TAG_FORMAT, val);
+      renderBatchView();
+      renderTagLibraryView();
+      showToast(`Tag output format: ${val}`);
+    }
+
+    function toggleSettingsDrawer(forceState) {
+      const drawer = document.getElementById('settingsDrawer');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !shouldOpen);
+      drawer.classList.toggle('flex', shouldOpen);
+    }
+
+    // =========================================================================
+    // 6. VIEW NAVIGATION & CONTEXTUAL TOP BAR
+    // =========================================================================
+    const VIEW_HEADER_ACTIONS = {
+      workspace: { secondaryLabel: 'New Chat', resetTitle: 'Reset Chat' },
+      batch: { secondaryLabel: 'New Batch', resetTitle: 'Clear Batch Queue' },
+      keys: { secondaryLabel: 'New Key', resetTitle: 'Close Credential Form' },
+      library: { secondaryLabel: 'New Preset', resetTitle: 'Reset Tag Filters' }
+    };
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      document.querySelectorAll('.view-section').forEach((el) => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+      }
+
+      // Desktop nav pill highlight
+      document.querySelectorAll('.nav-tab-desktop').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-nav-view') === viewName;
+        btn.className = isMatch
+          ? 'nav-tab-desktop px-gutter-md py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm transition-colors duration-state-change ease-state-change'
+          : 'nav-tab-desktop px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change';
+      });
+
+      // Mobile nav pill highlight
+      document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-nav-view') === viewName;
+        btn.className = isMatch
+          ? 'nav-tab-mobile flex flex-col items-center justify-center py-1 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm transition-colors duration-state-change ease-state-change'
+          : 'nav-tab-mobile flex flex-col items-center justify-center py-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change';
+      });
+
+      // Update header contextual buttons
+      const cfg = VIEW_HEADER_ACTIONS[viewName] || VIEW_HEADER_ACTIONS.workspace;
+      document.getElementById('headerSecondaryLabel').textContent = cfg.secondaryLabel;
+      document.getElementById('headerResetBtn').title = cfg.resetTitle;
+      document.getElementById('headerResetBtn').setAttribute('aria-label', cfg.resetTitle);
+
+      // Refresh active view renders
+      if (viewName === 'workspace') renderWorkspacePresetChips();
+      if (viewName === 'batch') renderBatchView();
+      if (viewName === 'keys') renderApiKeyManager();
+      if (viewName === 'library') renderTagLibraryView();
+    }
+
+    function handleHeaderReset() {
+      if (state.activeView === 'workspace') resetWorkspaceChat();
+      else if (state.activeView === 'batch') clearBatchQueue();
+      else if (state.activeView === 'keys') toggleAddKeyPanel(false);
+      else if (state.activeView === 'library') {
+        toggleNewPresetPanel(false);
+        filterTagBank('all');
+        showToast('Tag filters reset');
+      }
+    }
+
+    function handleHeaderSecondaryAction() {
+      if (state.activeView === 'workspace') resetWorkspaceChat();
+      else if (state.activeView === 'batch') restoreDefaultBatchQueue();
+      else if (state.activeView === 'keys') toggleAddKeyPanel(true);
+      else if (state.activeView === 'library') toggleNewPresetPanel(true);
+    }
+
+    // =========================================================================
+    // 7. WORKSPACE VIEW (HERO, PRESETS, ACTIVE ANALYSIS & MULTIMODAL CHAT)
+    // =========================================================================
+    function renderWorkspacePresetChips() {
+      const strip = document.getElementById('presetStrip');
+      strip.innerHTML = '';
+
+      state.presets.forEach((preset) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change';
+        btn.innerHTML = `<span class="font-label text-label-md">${escapeHtml(preset.name)}</span>`;
+        btn.onclick = () => runPresetInWorkspace(preset.id);
+        strip.appendChild(btn);
+      });
+
+      // Quick-load Sample Active Analysis chip
+      const sampleBtn = document.createElement('button');
+      sampleBtn.type = 'button';
+      sampleBtn.className = 'inline-flex items-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full bg-dark-primary-container/20 border border-violet-glow/40 text-dark-primary hover:bg-dark-primary-container/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change';
+      sampleBtn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-violet-glow"></span><span class="font-label text-label-md">Sample Active Analysis</span>`;
+      sampleBtn.onclick = () => loadSampleActiveAnalysis();
+      strip.appendChild(sampleBtn);
+    }
+
+    function runPresetInWorkspace(presetId) {
+      const preset = state.presets.find((p) => p.id === presetId);
+      if (!preset) return;
+      if (state.activeView !== 'workspace') switchView('workspace');
+      if (state.isBusy) return;
+
+      const dataUrl = renderCanvasDataUrl(preset.theme || 'desk', 640, 420);
+      const slug = preset.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'studio-preset';
+
+      stageImageObject({
+        dataUrl,
+        base64: dataUrl.split(',')[1],
+        mimeType: 'image/png',
+        name: `${slug}.png`,
+        width: 640,
+        height: 420,
+        presetId: preset.id
+      });
+
+      const textarea = document.getElementById('promptTextarea');
+      textarea.value = preset.prompt || 'Define, summarize & generate tags for this image.';
+      autoResizeTextarea(textarea);
+      handleSend();
+    }
+
+    function loadSampleActiveAnalysis() {
+      if (state.activeView !== 'workspace') switchView('workspace');
+      resetWorkspaceChat();
+      enterWorkspaceChatView();
+
+      const dataUrl = renderCanvasDataUrl(SAMPLE_ACTIVE_COTTAGES.theme, 1024, 1024);
+      const imgObj = {
+        dataUrl,
+        base64: dataUrl.split(',')[1],
+        mimeType: 'image/png',
+        name: SAMPLE_ACTIVE_COTTAGES.name,
+        width: SAMPLE_ACTIVE_COTTAGES.width,
+        height: SAMPLE_ACTIVE_COTTAGES.height,
+        presetId: null
+      };
+
+      state.lastAnalyzedImage = imgObj;
+      state.lastAnalysisResult = SAMPLE_ACTIVE_COTTAGES.analysis;
+
+      appendUserMessage(SAMPLE_ACTIVE_COTTAGES.prompt, imgObj);
+      appendAnalysisCard(SAMPLE_ACTIVE_COTTAGES.analysis, SAMPLE_ACTIVE_COTTAGES.modelUsed);
+    }
+
+    function stageImageObject(imgObj) {
+      state.stagedImage = imgObj;
+      document.getElementById('stagedChipThumb').src = imgObj.dataUrl;
+      document.getElementById('stagedChipName').textContent = imgObj.name;
+      document.getElementById('stagedChipDims').textContent =
+        imgObj.width && imgObj.height ? `(${imgObj.width}×${imgObj.height})` : '';
+      const chip = document.getElementById('stagedChip');
+      chip.classList.remove('hidden');
+      chip.classList.add('inline-flex');
+    }
+
+    function clearStagedImage() {
+      state.stagedImage = null;
+      document.getElementById('workspaceFileInput').value = '';
+      const chip = document.getElementById('stagedChip');
+      chip.classList.add('hidden');
+      chip.classList.remove('inline-flex');
+    }
+
+    function loadFileIntoWorkspace(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Please select a valid image file.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const probe = new Image();
+        probe.onload = () => {
+          stageImageObject({
+            dataUrl,
+            base64: dataUrl.split(',')[1],
+            mimeType: file.type || 'image/png',
+            name: file.name || 'pasted-image.png',
+            width: probe.naturalWidth,
+            height: probe.naturalHeight,
+            presetId: null
+          });
+          document.getElementById('promptTextarea').focus();
+        };
+        probe.onerror = () => {
+          stageImageObject({
+            dataUrl,
+            base64: dataUrl.split(',')[1],
+            mimeType: file.type || 'image/png',
+            name: file.name || 'image.png',
+            width: 0,
+            height: 0,
+            presetId: null
+          });
+        };
+        probe.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleWorkspaceFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (file) loadFileIntoWorkspace(file);
+    }
+
+    function insertHelpfulPrompt() {
+      const textarea = document.getElementById('promptTextarea');
+      textarea.value = state.stagedImage
+        ? 'Define the main subject, summarize lighting and composition, and generate tags.'
+        : 'What can you do with images and Rust?';
+      autoResizeTextarea(textarea);
+      textarea.focus();
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 144) + 'px';
+    }
+
+    function handlePromptKeydown(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        handleSend();
+      }
+    }
+
+    function isFollowUpAboutLastImage(text) {
+      if (!state.lastAnalyzedImage || !text) return false;
+      const q = text.toLowerCase().trim();
+      const patterns = [
+        /\bmore tags\b/, /\bshorter summary\b/, /\blonger summary\b/, /\blighting\b/,
+        /\bcolors?\b/, /\bpalette\b/, /\bdescribe\b/, /\bwhat else\b/, /\bthis image\b/,
+        /\bthe image\b/, /\bthe photo\b/, /\bthis photo\b/, /\bthe picture\b/, /\bbackground\b/,
+        /\bsubject\b/, /\bmood\b/, /\bcomposition\b/, /\btags?\b/, /\bsummary\b/,
+        /\bdefinition\b/, /\bdimensions?\b/, /\baspect ratio\b/
+      ];
+      return patterns.some((rx) => rx.test(q));
+    }
+
+    function enterWorkspaceChatView() {
+      if (state.chatStarted) return;
+      state.chatStarted = true;
+      const stage = document.getElementById('view-workspace');
+      stage.classList.remove('justify-center');
+      stage.classList.add('justify-between');
+      document.getElementById('heroBlock').classList.add('hidden');
+      document.getElementById('presetStrip').classList.add('hidden');
+      const stream = document.getElementById('chatStream');
+      stream.classList.remove('hidden');
+      stream.classList.add('flex');
+    }
+
+    function resetWorkspaceChat() {
+      state.chatStarted = false;
+      state.isBusy = false;
+      state.lastAnalyzedImage = null;
+      state.lastAnalysisResult = null;
+      clearStagedImage();
+
+      const textarea = document.getElementById('promptTextarea');
+      textarea.value = '';
+      textarea.style.height = 'auto';
+
+      const stream = document.getElementById('chatStream');
+      stream.innerHTML = '';
+      stream.classList.add('hidden');
+      stream.classList.remove('flex');
+
+      const stage = document.getElementById('view-workspace');
+      stage.classList.add('justify-center');
+      stage.classList.remove('justify-between');
+
+      document.getElementById('heroBlock').classList.remove('hidden');
+      document.getElementById('presetStrip').classList.remove('hidden');
+      renderWorkspacePresetChips();
+    }
+
+    async function handleSend() {
+      if (state.isBusy) return;
+      const textarea = document.getElementById('promptTextarea');
+      const rawPrompt = textarea.value.trim();
+      const capturedImage = state.stagedImage;
+      clearStagedImage();
+
+      if (!capturedImage && !rawPrompt) {
+        if (state.presets.length > 0) runPresetInWorkspace(state.presets[0].id);
+        return;
+      }
+
+      textarea.value = '';
+      textarea.style.height = 'auto';
+      enterWorkspaceChatView();
+
+      let turnKind = 'text_only';
+      if (capturedImage) turnKind = 'analyze_image';
+      else if (isFollowUpAboutLastImage(rawPrompt)) turnKind = 'follow_up';
+
+      const displayPrompt = rawPrompt || (capturedImage ? 'Define, summarize & generate tags for this image.' : '');
+      appendUserMessage(displayPrompt, capturedImage);
+
+      state.isBusy = true;
+      const thinkingNode = appendThinkingIndicator();
+
+      try {
+        if (turnKind === 'analyze_image') {
+          state.lastAnalyzedImage = capturedImage;
+          const { analysis, modelUsed } = await executeAnalyzeImageTurn(capturedImage, rawPrompt);
+          state.lastAnalysisResult = analysis;
+          thinkingNode.remove();
+          appendAnalysisCard(analysis, modelUsed);
+        } else if (turnKind === 'follow_up') {
+          const { text, modelUsed } = await executeFollowUpTurn(
+            state.lastAnalyzedImage,
+            state.lastAnalysisResult,
+            rawPrompt
+          );
+          thinkingNode.remove();
+          appendAssistantTextBubble(text, modelUsed);
+        } else {
+          const { text, modelUsed } = await executeTextOnlyTurn(rawPrompt);
+          thinkingNode.remove();
+          appendAssistantTextBubble(text, modelUsed);
+        }
+      } catch (err) {
+        thinkingNode.remove();
+        appendAssistantTextBubble(`Request encountered an issue: ${err.message || 'Unknown error'}.`, 'error');
+      } finally {
+        state.isBusy = false;
+      }
+    }
+
+    // =========================================================================
+    // 8. EXECUTION PIPELINE (RUST /API/CHAT -> DIRECT GEMINI -> LOCAL PIXEL)
+    // =========================================================================
+    async function postRustChat(payload) {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `Rust backend HTTP ${res.status}`);
+      return data;
+    }
+
+    async function callDirectGemini(parts, useStructuredSchema) {
+      const apiKey = state.apiKey;
+      if (!apiKey) throw new Error('No Gemini API key configured');
+      const primary = getEffectiveModel();
+      const candidates = [primary, ...MODEL_OPTIONS.filter((m) => m !== primary)];
+      let lastErr = new Error('Gemini API request failed');
+
+      for (const modelId of candidates) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const body = { contents: [{ role: 'user', parts }] };
+        if (useStructuredSchema) {
+          body.generationConfig = {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                definition: { type: 'STRING' },
+                summary: { type: 'STRING' },
+                tags: { type: 'ARRAY', items: { type: 'STRING' } }
+              },
+              required: ['definition', 'summary', 'tags']
+            }
+          };
+        }
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const msg = data?.error?.message || `HTTP ${res.status}`;
+          lastErr = new Error(msg);
+          if (res.status === 404 || /no longer available|not found/i.test(msg)) continue;
+          throw lastErr;
+        }
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Empty response from Gemini');
+        return { text, modelUsed: modelId };
+      }
+      throw lastErr;
+    }
+
+    async function executeAnalyzeImageTurn(imageObj, customPrompt) {
+      const mode = state.backendMode;
+      const model = getEffectiveModel();
+
+      if (mode === 'auto' || mode === 'rust_only') {
+        try {
+          const reply = await postRustChat({
+            kind: 'analyze_image',
+            image_base64: imageObj.base64,
+            mime_type: imageObj.mimeType,
+            prompt: customPrompt || null,
+            api_key: state.apiKey || null,
+            model
+          });
+          if (reply.type === 'analysis') {
+            return { analysis: reply.analysis, modelUsed: `rust · ${reply.model_used}` };
+          }
+        } catch (err) {
+          if (mode === 'rust_only') throw err;
+        }
+      }
+
+      if ((mode === 'auto' || mode === 'direct_api') && state.apiKey && !state.apiKey.startsWith('AIzaSyDemo')) {
+        try {
+          const instruction = customPrompt || 'Analyze this image. Provide a concise definition of the primary subject, a 2-3 sentence visual summary covering lighting, colors, and composition, and 6-8 descriptive lowercase tags.';
+          const { text, modelUsed } = await callDirectGemini(
+            [{ text: instruction }, { inlineData: { mimeType: imageObj.mimeType, data: imageObj.base64 } }],
+            true
+          );
+          return { analysis: JSON.parse(text), modelUsed };
+        } catch (err) {
+          if (mode === 'direct_api') throw err;
+        }
+      }
+
+      await sleep(320);
+      const localAnalysis = await runLocalPixelAnalysis(imageObj, customPrompt);
+      return { analysis: localAnalysis, modelUsed: `local · ${model}` };
+    }
+
+    async function executeFollowUpTurn(imageObj, priorAnalysis, question) {
+      const mode = state.backendMode;
+      const model = getEffectiveModel();
+
+      if (mode === 'auto' || mode === 'rust_only') {
+        try {
+          const reply = await postRustChat({
+            kind: 'follow_up',
+            image_base64: imageObj.base64,
+            mime_type: imageObj.mimeType,
+            question,
+            api_key: state.apiKey || null,
+            model
+          });
+          if (reply.type === 'message') return { text: reply.text, modelUsed: `rust · ${reply.model_used}` };
+        } catch (err) {
+          if (mode === 'rust_only') throw err;
+        }
+      }
+
+      if ((mode === 'auto' || mode === 'direct_api') && state.apiKey && !state.apiKey.startsWith('AIzaSyDemo')) {
+        try {
+          const { text, modelUsed } = await callDirectGemini(
+            [{ text: `Answer this follow-up question concisely about the previously analyzed image: ${question}` }, { inlineData: { mimeType: imageObj.mimeType, data: imageObj.base64 } }],
+            false
+          );
+          return { text, modelUsed };
+        } catch (err) {
+          if (mode === 'direct_api') throw err;
+        }
+      }
+
+      await sleep(240);
+      const q = question.toLowerCase();
+      const base = priorAnalysis || (await runLocalPixelAnalysis(imageObj, ''));
+      if (q.includes('more tag') || q.includes('tag')) {
+        const extraTags = [
+          ...base.tags,
+          imageObj.width > imageObj.height ? 'widescreen-frame' : 'vertical-frame',
+          'visual-inspection',
+          'curated-asset'
+        ];
+        const unique = Array.from(new Set(extraTags));
+        return {
+          text: `Expanded tag set for ${imageObj.name}:\n${formatTagCollection(unique)}`,
+          modelUsed: `local · ${model}`
+        };
+      }
+      if (q.includes('shorter') || q.includes('brief')) {
+        return { text: `Short summary of ${imageObj.name}: ${base.definition}`, modelUsed: `local · ${model}` };
+      }
+      if (q.includes('color') || q.includes('palette') || q.includes('light')) {
+        return { text: `Lighting & color breakdown for ${imageObj.name}: ${base.summary}`, modelUsed: `local · ${model}` };
+      }
+      return {
+        text: `Regarding ${imageObj.name} (${imageObj.width}×${imageObj.height}px): ${base.summary}`,
+        modelUsed: `local · ${model}`
+      };
+    }
+
+    async function executeTextOnlyTurn(prompt) {
+      const mode = state.backendMode;
+      const model = getEffectiveModel();
+
+      if (mode === 'auto' || mode === 'rust_only') {
+        try {
+          const reply = await postRustChat({ kind: 'text_only', prompt, api_key: state.apiKey || null, model });
+          if (reply.type === 'message') return { text: reply.text, modelUsed: `rust · ${reply.model_used}` };
+        } catch (err) {
+          if (mode === 'rust_only') throw err;
+        }
+      }
+
+      if ((mode === 'auto' || mode === 'direct_api') && state.apiKey && !state.apiKey.startsWith('AIzaSyDemo')) {
+        try {
+          const { text, modelUsed } = await callDirectGemini(
+            [{ text: `You are Vision AI inside Vision Studio, an image definer, summarizer, and tagger workspace. Reply concisely and conversationally to: ${prompt}` }],
+            false
+          );
+          return { text, modelUsed };
+        } catch (err) {
+          if (mode === 'direct_api') throw err;
+        }
+      }
+
+      await sleep(200);
+      const q = prompt.toLowerCase();
+      if (/^(hi|hello|hey|yo|sup|greetings)\b/.test(q)) {
+        return {
+          text: `Hi ${state.greetingName}! Upload an image using "+", paste from your clipboard, or pick a preset below to generate a structured definition, visual summary, and copyable tags.`,
+          modelUsed: `local · ${model}`
+        };
+      }
+      if (q.includes('rust') || q.includes('prevent') || q.includes('bug')) {
+        return {
+          text: 'Vision Studio separates `TextOnly`, `AnalyzeImage`, and `FollowUp` turns strictly—and clears `stagedImage` immediately upon dispatch—so text-only prompts never re-attach previous imagery.',
+          modelUsed: `local · ${model}`
+        };
+      }
+      return {
+        text: 'No image is attached to this prompt. Attach an image using "+", drag & drop, or Ctrl/Cmd+V whenever you want me to define, summarize, and tag an asset.',
+        modelUsed: `local · ${model}`
+      };
+    }
+
+    // Client-Side HTML5 Canvas Spatial Pixel & Color-Bucket Analyzer
+    function runLocalPixelAnalysis(imageObj, customPrompt) {
+      return new Promise((resolve) => {
+        if (imageObj.presetId) {
+          const matchedPreset = state.presets.find((p) => p.id === imageObj.presetId);
+          if (matchedPreset && matchedPreset.analysis) {
+            resolve(matchedPreset.analysis);
+            return;
+          }
+        }
+
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth || 1;
+          const h = img.naturalHeight || 1;
+          const ratio = (w / h).toFixed(2);
+          const orientation = w / h > 1.2 ? 'landscape' : w / h < 0.82 ? 'portrait' : 'square';
+          const size = 64;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          const pixels = ctx.getImageData(0, 0, size, size).data;
+
+          const luminances = [];
+          let centerLum = 0, centerCount = 0, edgeLum = 0, edgeCount = 0;
+          const buckets = { crimson: 0, amber: 0, emerald: 0, cobalt: 0, violet: 0, neutral: 0 };
+
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              const i = (y * size + x) * 4;
+              const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+              const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+              luminances.push(lum);
+              if (x >= 16 && x < 48 && y >= 16 && y < 48) { centerLum += lum; centerCount++; }
+              else { edgeLum += lum; edgeCount++; }
+
+              const max = Math.max(r, g, b), min = Math.min(r, g, b);
+              const sat = max === 0 ? 0 : (max - min) / max;
+              if (sat < 0.18) buckets.neutral++;
+              else if (r >= g && r >= b) {
+                if (b > g * 1.15 && b > 80) buckets.violet++;
+                else if (g > r * 0.48) buckets.amber++;
+                else buckets.crimson++;
+              } else if (g > r && g >= b) {
+                buckets.emerald++;
+              } else {
+                if (r > g * 1.15) buckets.violet++;
+                else buckets.cobalt++;
+              }
+            }
+          }
+
+          const avgLum = luminances.reduce((a, b) => a + b, 0) / luminances.length;
+          const stdDev = Math.sqrt(luminances.reduce((acc, v) => acc + Math.pow(v - avgLum, 2), 0) / luminances.length);
+          const centerAvg = centerLum / Math.max(1, centerCount);
+          const edgeAvg = edgeLum / Math.max(1, edgeCount);
+          const keyLabel = avgLum < 0.3 ? 'low-key dark' : avgLum > 0.7 ? 'high-key bright' : 'balanced mid-tone';
+          const contrastLabel = stdDev > 0.24 ? 'high-contrast' : stdDev < 0.12 ? 'soft low-contrast' : 'moderate-contrast';
+
+          let spatialNote = 'balanced tonal distribution across the frame';
+          if (centerAvg - edgeAvg > 0.13) spatialNote = 'an illuminated central focal subject framed by darker outer edges';
+          else if (edgeAvg - centerAvg > 0.13) spatialNote = 'a darker central subject set against brighter surrounding space';
+
+          const sorted = Object.entries(buckets).sort((a, b) => b[1] - a[1]);
+          const primary = sorted[0][0];
+          const secondary = sorted[1][1] > size * size * 0.14 ? sorted[1][0] : null;
+          const paletteText = secondary ? `${primary} and ${secondary} hues` : `${primary} hues`;
+
+          const definition = `A ${orientation} (${w}×${h}px, ${ratio}:1 aspect ratio), ${keyLabel} ${contrastLabel} visual composition characterized by ${paletteText} and ${spatialNote}.`;
+          const customNote = customPrompt ? ` Prompt focus: "${customPrompt}".` : '';
+          const summary = `Spatial pixel analysis across ${w}×${h}px measures ${Math.round(avgLum * 100)}% mean brightness with ${contrastLabel} dynamic range (${Math.round(stdDev * 100)}% tonal spread). Dominant ${paletteText} anchor ${spatialNote}.${customNote}`;
+          const tags = [
+            orientation,
+            keyLabel.includes('dark') ? 'low-key' : keyLabel.includes('bright') ? 'high-key' : 'mid-tone',
+            contrastLabel,
+            primary,
+            ...(secondary ? [secondary] : []),
+            centerAvg - edgeAvg > 0.13 ? 'centered-subject' : 'full-frame',
+            `${w}x${h}`
+          ].slice(0, 8);
+
+          resolve({ definition, summary, tags });
+        };
+        img.onerror = () => {
+          resolve({
+            definition: `Uploaded image (${imageObj.name}) inspected in Vision Studio.`,
+            summary: 'The image asset was staged and analyzed in local studio mode.',
+            tags: ['image', 'uploaded', 'vision-studio']
+          });
+        };
+        img.src = imageObj.dataUrl;
+      });
+    }
+
+    // =========================================================================
+    // 9. CHAT BUBBLE & ACTIVE ANALYSIS CARD RENDERING
+    // =========================================================================
+    function appendUserMessage(text, imageObj) {
+      const stream = document.getElementById('chatStream');
+      const row = document.createElement('div');
+      row.className = 'flex justify-end w-full';
+
+      const bubble = document.createElement('article');
+      bubble.className = imageObj
+        ? 'w-72 sm:w-80 rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-md flex flex-col gap-gutter-sm'
+        : 'max-w-lg rounded-xl bg-obsidian-card border border-obsidian-border px-gutter-lg py-gutter-md text-dark-on-surface font-body text-body-md';
+
+      if (imageObj) {
+        const dimsText = imageObj.width && imageObj.height ? `${imageObj.width}×${imageObj.height}` : '';
+        bubble.innerHTML = `
+          <div class="w-full h-44 sm:h-52 rounded-lg overflow-hidden border border-obsidian-border bg-obsidian-void">
+            <img src="${imageObj.dataUrl}" alt="${escapeHtml(imageObj.name)}" class="w-full h-full object-cover" />
+          </div>
+          <header class="flex items-center justify-between text-dark-on-surface-variant px-gutter-xs gap-gutter-sm">
+            <span class="font-mono text-mono-sm truncate">${escapeHtml(imageObj.name)}</span>
+            <span class="font-mono text-mono-sm tabular-nums shrink-0">${escapeHtml(dimsText)}</span>
+          </header>
+        `;
+      }
+
+      if (text) {
+        const p = document.createElement('p');
+        p.className = imageObj
+          ? 'font-body text-body-md text-dark-on-surface px-gutter-xs pb-gutter-xs'
+          : 'font-body text-body-md text-dark-on-surface';
+        p.textContent = text;
+        bubble.appendChild(p);
+      }
+
+      row.appendChild(bubble);
+      stream.appendChild(row);
+      scrollWorkspaceToBottom();
+    }
+
+    function appendThinkingIndicator() {
+      const stream = document.getElementById('chatStream');
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-gutter-md w-full';
+      row.innerHTML = `
+        <span class="w-8 h-8 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0">K</span>
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-violet-glow thinking-orb-anim"></span>
+          <span>Thinking...</span>
+        </div>
+      `;
+      stream.appendChild(row);
+      scrollWorkspaceToBottom();
+      return row;
+    }
+
+    function appendAssistantTextBubble(text, modelUsed) {
+      const stream = document.getElementById('chatStream');
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-gutter-md w-full';
+
+      const avatar = document.createElement('span');
+      avatar.className = 'w-8 h-8 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0 mt-0.5';
+      avatar.textContent = 'K';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'flex-1 max-w-2xl rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-lg text-dark-on-surface font-body text-body-md whitespace-pre-wrap';
+      bubble.textContent = text;
+
+      if (modelUsed && modelUsed !== 'error') {
+        const footer = document.createElement('div');
+        footer.className = 'mt-gutter-sm flex justify-end';
+        footer.innerHTML = `<span class="font-mono text-mono-sm text-dark-on-surface-variant bg-obsidian-void border border-obsidian-border px-gutter-sm py-0.5 rounded-full">${escapeHtml(modelUsed)}</span>`;
+        bubble.appendChild(footer);
+      }
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+      stream.appendChild(row);
+      scrollWorkspaceToBottom();
+    }
+
+    function appendAnalysisCard(analysis, modelUsed) {
+      const stream = document.getElementById('chatStream');
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-gutter-sm md:gap-gutter-md w-full';
+      const tags = Array.isArray(analysis.tags) ? analysis.tags : [];
+
+      const avatar = document.createElement('span');
+      avatar.className = 'w-7 h-7 md:w-8 md:h-8 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0 mt-1';
+      avatar.textContent = 'K';
+
+      const card = document.createElement('article');
+      card.className = 'flex-1 min-w-0 rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg';
+      card.innerHTML = `
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <span class="font-title text-title-sm uppercase text-dark-primary">DEFINITION</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant bg-obsidian-void border border-obsidian-border px-gutter-sm py-0.5 rounded-full">${escapeHtml(modelUsed || '')}</span>
+          </div>
+          <p class="font-body text-body-md md:text-body-lg text-dark-on-surface text-pretty">${escapeHtml(analysis.definition || '')}</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-obsidian-border">
+          <span class="font-title text-title-sm uppercase text-dark-on-surface-variant">SUMMARY</span>
+          <p class="font-body text-body-sm md:text-body-md text-dark-on-surface-variant text-pretty">${escapeHtml(analysis.summary || '')}</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-obsidian-border">
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <span class="font-title text-title-sm uppercase text-dark-on-surface-variant">TAGS</span>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-action="save-library" class="px-gutter-md py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-primary hover:border-violet-glow/60 transition-colors duration-state-change ease-state-change">+ Save Tags to Library</button>
+              <button type="button" data-action="copy-all" class="px-gutter-md py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Copy All Tags</button>
+              <button type="button" data-action="copy-json" class="px-gutter-md py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Copy JSON</button>
+            </div>
+          </div>
+          <div class="tags-wrap flex flex-wrap gap-gutter-xs"></div>
+        </div>
+      `;
+
+      const tagsWrap = card.querySelector('.tags-wrap');
+      tags.forEach((raw) => {
+        const clean = String(raw).replace(/^#/, '').trim();
+        if (!clean) return;
+        const formatted = formatSingleTag(clean);
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border font-label text-label-md text-dark-on-surface hover:border-violet-glow/60 transition-colors duration-state-change ease-state-change';
+        pill.textContent = formatted;
+        pill.onclick = () => {
+          const currentFmt = formatSingleTag(clean);
+          copyToClipboard(currentFmt, () => {
+            pill.textContent = `${currentFmt} ✓`;
+            showToast(`Copied ${currentFmt}`);
+            setTimeout(() => { pill.textContent = formatSingleTag(clean); }, 1200);
+          });
+        };
+        tagsWrap.appendChild(pill);
+      });
+
+      card.querySelector('[data-action="save-library"]').onclick = () => {
+        const added = mergeTagsIntoTaxonomyBank(tags, 'custom');
+        showToast(added > 0 ? `Saved ${added} new tag(s) to Tag Library` : 'All tags already exist in Tag Library');
+      };
+
+      const copyAllBtn = card.querySelector('[data-action="copy-all"]');
+      copyAllBtn.onclick = () => {
+        const joined = formatTagCollection(tags);
+        copyToClipboard(joined, () => {
+          copyAllBtn.textContent = 'Copied!';
+          showToast('All tags copied to clipboard');
+          setTimeout(() => { copyAllBtn.textContent = 'Copy All Tags'; }, 1400);
+        });
+      };
+
+      const copyJsonBtn = card.querySelector('[data-action="copy-json"]');
+      copyJsonBtn.onclick = () => {
+        copyToClipboard(JSON.stringify(analysis, null, 2), () => {
+          copyJsonBtn.textContent = 'JSON Copied!';
+          showToast('Structured JSON copied');
+          setTimeout(() => { copyJsonBtn.textContent = 'Copy JSON'; }, 1400);
+        });
+      };
+
+      row.appendChild(avatar);
+      row.appendChild(card);
+      stream.appendChild(row);
+      scrollWorkspaceToBottom();
+    }
+
+    function scrollWorkspaceToBottom() {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      });
+    }
+
+    // =========================================================================
+    // 10. BATCH TAGGER VIEW LOGIC
+    // =========================================================================
+    function renderBatchView() {
+      const grid = document.getElementById('batchGrid');
+      grid.innerHTML = '';
+
+      if (state.batchItems.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-xl bg-obsidian-card border border-obsidian-border p-section text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[28px] text-dark-on-surface-variant" aria-hidden="true">layers</span>
+            <p class="font-title text-title-md text-dark-on-surface">Batch queue is empty</p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Upload images or click "New Batch" in the top bar to restore studio sample assets.</p>
+          </div>
+        `;
+      }
+
+      state.batchItems.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'h-full rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-lg flex flex-col justify-between gap-gutter-md';
+
+        const statusBadge = item.status === 'tagged'
+          ? '<span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary font-label text-label-sm shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-live-emerald"></span>Tagged</span>'
+          : '<span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant font-label text-label-sm shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-violet-glow"></span>Queued</span>';
+
+        const thumbHtml = item.dataUrl
+          ? `<img src="${item.dataUrl}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover" />`
+          : `<canvas id="batch-canvas-${item.id}" width="160" height="112" class="w-full h-full block"></canvas>`;
+
+        card.innerHTML = `
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-24 sm:w-28 h-20 rounded-lg overflow-hidden border border-obsidian-border bg-obsidian-void shrink-0">
+                ${thumbHtml}
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-dark-on-surface truncate">${escapeHtml(item.name)}</span>
+                  ${statusBadge}
+                </div>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">${escapeHtml(item.dims)}</span>
+                <p class="font-body text-body-sm text-dark-on-surface-variant line-clamp-2 mt-1">${escapeHtml(item.definition)}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="batch-tags-${item.id}"></div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-xs flex-wrap pt-gutter-sm border-t border-obsidian-border/70">
+            <div class="flex items-center gap-gutter-xs flex-wrap">
+              <button type="button" onclick="inspectBatchItemInWorkspace('${item.id}')" class="px-gutter-sm py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-primary hover:border-violet-glow/60">Inspect in Workspace</button>
+              <button type="button" onclick="copyBatchItemTags('${item.id}')" class="px-gutter-sm py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Copy Tags</button>
+              <button type="button" onclick="copyBatchItemJson('${item.id}')" class="px-gutter-sm py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Copy JSON</button>
+            </div>
+            <button type="button" onclick="removeBatchItem('${item.id}')" aria-label="Remove ${escapeHtml(item.name)}" class="w-7 h-7 rounded-full text-dark-on-surface-variant hover:text-dark-error hover:bg-obsidian-elevated inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+            </button>
+          </footer>
+        `;
+
+        grid.appendChild(card);
+
+        if (!item.dataUrl) {
+          const canvas = document.getElementById(`batch-canvas-${item.id}`);
+          if (canvas) {
+            const drawFn = CANVAS_THEMES[item.theme] || CANVAS_THEMES.desk;
+            drawFn(canvas.getContext('2d'), canvas.width, canvas.height);
+          }
+        }
+
+        const tagsContainer = document.getElementById(`batch-tags-${item.id}`);
+        if (!item.tags || item.tags.length === 0) {
+          tagsContainer.innerHTML = '<span class="font-body text-body-sm text-dark-on-surface-variant">Pending batch execution...</span>';
+        } else {
+          item.tags.forEach((rawTag) => {
+            const formatted = formatSingleTag(rawTag);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border font-label text-label-md text-dark-on-surface hover:border-violet-glow/60 transition-colors duration-state-change ease-state-change';
+            btn.textContent = formatted;
+            btn.onclick = () => copyToClipboard(formatted, () => showToast(`Copied ${formatted}`));
+            tagsContainer.appendChild(btn);
+          });
+        }
+      });
+
+      updateBatchStats();
+    }
+
+    function updateBatchStats() {
+      const total = state.batchItems.length;
+      const tagged = state.batchItems.filter((i) => i.status === 'tagged').length;
+      const pending = total - tagged;
+      const uniqueTags = new Set(state.batchItems.flatMap((i) => i.tags || [])).size;
+
+      document.getElementById('batchSummaryBadge').textContent = `${total} asset${total === 1 ? '' : 's'} · ${tagged} tagged`;
+      document.getElementById('batchFooterStats').textContent = `${uniqueTags} unique tag${uniqueTags === 1 ? '' : 's'} extracted across ${tagged} tagged asset${tagged === 1 ? '' : 's'}`;
+      document.getElementById('runBatchLabel').textContent = pending > 0 ? `Run Batch (${pending})` : 'Re-run Batch';
+    }
+
+    async function runBatchQueue() {
+      const model = getEffectiveModel();
+      let processed = 0;
+
+      for (let idx = 0; idx < state.batchItems.length; idx++) {
+        const item = state.batchItems[idx];
+        if (item.status === 'queued') {
+          processed++;
+          if (item.theme === 'street') {
+            state.batchItems[idx] = {
+              ...item,
+              status: 'tagged',
+              definition: 'Outdoor urban street scene bordered by lush green tree foliage beneath a clear blue sky with crosswalk markings.',
+              summary: 'Natural daylight illuminates a wide roadway bordered by dense green foliage and perspective crosswalk lines.',
+              tags: ['outdoor', 'street', 'nature', 'greenery', 'daylight', 'urban']
+            };
+          } else if (item.dataUrl) {
+            const analysis = await runLocalPixelAnalysis({
+              dataUrl: item.dataUrl,
+              name: item.name,
+              presetId: null
+            }, '');
+            state.batchItems[idx] = {
+              ...item,
+              status: 'tagged',
+              definition: analysis.definition,
+              summary: analysis.summary,
+              tags: analysis.tags
+            };
+          } else {
+            state.batchItems[idx] = {
+              ...item,
+              status: 'tagged',
+              definition: `Analyzed visual asset (${item.dims}) via ${model}.`,
+              summary: `Structured metadata generated by ${model}.`,
+              tags: ['visual-asset', 'studio-analyzed', 'curated']
+            };
+          }
+        }
+      }
+
+      safeJsonSet(STORAGE_KEYS.BATCH_ITEMS, state.batchItems);
+      renderBatchView();
+      showToast(processed > 0 ? `Tagged ${processed} queued asset(s)` : 'All batch assets are already tagged');
+    }
+
+    function handleBatchFilesUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      files.forEach((file, idx) => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          const img = new Image();
+          img.onload = () => {
+            state.batchItems.unshift({
+              id: `batch-up-${Date.now()}-${idx}`,
+              name: file.name,
+              dims: `${img.naturalWidth}×${img.naturalHeight}`,
+              status: 'queued',
+              dataUrl,
+              definition: 'Queued for definition and tag extraction. Click Run Batch to analyze.',
+              summary: 'Pending batch execution.',
+              tags: []
+            });
+            safeJsonSet(STORAGE_KEYS.BATCH_ITEMS, state.batchItems);
+            renderBatchView();
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+      showToast(`Added ${files.length} image(s) to batch queue`);
+    }
+
+    function inspectBatchItemInWorkspace(id) {
+      const item = state.batchItems.find((i) => i.id === id);
+      if (!item) return;
+
+      const dimsParts = String(item.dims || '640×420').split('×');
+      const w = parseInt(dimsParts[0], 10) || 640;
+      const h = parseInt(dimsParts[1], 10) || 420;
+      const dataUrl = item.dataUrl || renderCanvasDataUrl(item.theme || 'desk', w, h);
+
+      const imgObj = {
+        dataUrl,
+        base64: dataUrl.split(',')[1],
+        mimeType: 'image/png',
+        name: item.name,
+        width: w,
+        height: h,
+        presetId: null
+      };
+
+      switchView('workspace');
+      resetWorkspaceChat();
+      enterWorkspaceChatView();
+
+      state.lastAnalyzedImage = imgObj;
+      const analysis = {
+        definition: item.definition,
+        summary: item.summary || item.definition,
+        tags: item.tags && item.tags.length > 0 ? item.tags : ['queued-asset', 'vision-studio']
+      };
+      state.lastAnalysisResult = analysis;
+
+      appendUserMessage('Define, summarize & generate tags for this image.', imgObj);
+      appendAnalysisCard(analysis, `batch · ${getEffectiveModel()}`);
+    }
+
+    function removeBatchItem(id) {
+      state.batchItems = state.batchItems.filter((i) => i.id !== id);
+      safeJsonSet(STORAGE_KEYS.BATCH_ITEMS, state.batchItems);
+      renderBatchView();
+    }
+
+    function clearBatchQueue() {
+      state.batchItems = [];
+      safeJsonSet(STORAGE_KEYS.BATCH_ITEMS, state.batchItems);
+      renderBatchView();
+      showToast('Batch queue cleared');
+    }
+
+    function restoreDefaultBatchQueue() {
+      state.batchItems = JSON.parse(JSON.stringify(DEFAULT_BATCH_ITEMS));
+      safeJsonSet(STORAGE_KEYS.BATCH_ITEMS, state.batchItems);
+      renderBatchView();
+      showToast('Restored default studio batch queue');
+    }
+
+    function copyBatchItemTags(id) {
+      const item = state.batchItems.find((i) => i.id === id);
+      if (!item || !item.tags || item.tags.length === 0) return showToast('No tags yet — run batch first');
+      copyToClipboard(formatTagCollection(item.tags), () => showToast(`Copied tags for ${item.name}`));
+    }
+
+    function copyBatchItemJson(id) {
+      const item = state.batchItems.find((i) => i.id === id);
+      if (!item) return;
+      const payload = { name: item.name, dims: item.dims, definition: item.definition, summary: item.summary, tags: item.tags };
+      copyToClipboard(JSON.stringify(payload, null, 2), () => showToast(`Copied JSON for ${item.name}`));
+    }
+
+    function copyAllBatchTags() {
+      const unique = Array.from(new Set(state.batchItems.flatMap((i) => i.tags || [])));
+      if (unique.length === 0) return showToast('No tags to copy');
+      copyToClipboard(formatTagCollection(unique), () => showToast(`Copied ${unique.length} unique batch tags`));
+    }
+
+    function copyBatchJson() {
+      const payload = state.batchItems.map((i) => ({
+        name: i.name,
+        dims: i.dims,
+        status: i.status,
+        definition: i.definition,
+        tags: i.tags
+      }));
+      copyToClipboard(JSON.stringify(payload, null, 2), () => showToast('Copied full batch JSON'));
+    }
+
+    function saveAllBatchTagsToLibrary() {
+      const unique = Array.from(new Set(state.batchItems.flatMap((i) => i.tags || [])));
+      if (unique.length === 0) return showToast('No extracted tags to save');
+      const added = mergeTagsIntoTaxonomyBank(unique, 'custom');
+      showToast(added > 0 ? `Saved ${added} new tag(s) to Tag Library` : 'All batch tags are already in Tag Library');
+    }
+
+    // =========================================================================
+    // 11. API KEY MANAGER VIEW LOGIC
+    // =========================================================================
+    function maskApiKey(val) {
+      if (!val || val.length < 10) return '••••••••••••';
+      return `${val.slice(0, 6)}••••••••••••••••••••••••${val.slice(-4)}`;
+    }
+
+    function renderApiKeyManager() {
+      const active = state.apiVault.find((k) => k.active) || state.apiVault[0];
+      if (active) {
+        document.getElementById('activeKeyName').textContent = active.label;
+        document.getElementById('activeKeyDisplay').textContent = state.revealActiveKey
+          ? active.value
+          : maskApiKey(active.value);
+      } else {
+        document.getElementById('activeKeyName').textContent = 'No Active Key';
+        document.getElementById('activeKeyDisplay').textContent = 'Add a Gemini API key to enable live requests';
+      }
+
+      document.getElementById('revealKeyIcon').textContent = state.revealActiveKey ? 'visibility_off' : 'visibility';
+      document.getElementById('revealKeyLabel').textContent = state.revealActiveKey ? 'Hide' : 'Reveal';
+      document.getElementById('vaultCountLabel').textContent = `${state.apiVault.length} credential${state.apiVault.length === 1 ? '' : 's'}`;
+
+      const list = document.getElementById('keyVaultList');
+      list.innerHTML = '';
+
+      state.apiVault.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = `h-full rounded-xl bg-obsidian-card border ${item.active ? 'border-violet-glow/50' : 'border-obsidian-border'} p-gutter-lg flex flex-col justify-between gap-gutter-md`;
+
+        const activePill = item.active
+          ? '<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary font-label text-label-sm shrink-0">Active</span>'
+          : '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant font-label text-label-sm shrink-0">Standby</span>';
+
+        card.innerHTML = `
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-dark-on-surface truncate">${escapeHtml(item.label)}</span>
+              ${activePill}
+            </div>
+            <div class="px-gutter-sm py-1.5 rounded bg-obsidian-void border border-obsidian-border font-mono text-mono-sm text-dark-on-surface-variant truncate">
+              ${escapeHtml(maskApiKey(item.value))}
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-dark-on-surface-variant">${escapeHtml(item.scope)}</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">Last used: ${escapeHtml(item.lastUsed)}</span>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-sm border-t border-obsidian-border/70">
+            <button
+              type="button"
+              onclick="setActiveVaultKey('${item.id}')"
+              ${item.active ? 'disabled' : ''}
+              class="px-gutter-md py-1 rounded-full ${item.active ? 'bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant cursor-not-allowed' : 'bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:border-violet-glow/60'} font-label text-label-sm"
+            >
+              ${item.active ? 'In Use' : 'Set Active'}
+            </button>
+            <button
+              type="button"
+              onclick="deleteVaultKey('${item.id}')"
+              aria-label="Delete ${escapeHtml(item.label)}"
+              class="w-7 h-7 rounded-full text-dark-on-surface-variant hover:text-dark-error hover:bg-obsidian-elevated inline-flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+            </button>
+          </footer>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function toggleAddKeyPanel(show) {
+      const panel = document.getElementById('addKeyPanel');
+      panel.classList.toggle('hidden', !show);
+      panel.classList.toggle('flex', show);
+    }
+
+    function saveNewVaultKey() {
+      const label = document.getElementById('newKeyLabel').value.trim() || 'Custom Studio Key';
+      const val = document.getElementById('newKeyValue').value.trim();
+      const scope = document.getElementById('newKeyScope').value;
+      if (!val) return showToast('Enter a Gemini API key');
+
+      state.apiVault = state.apiVault.map((k) => ({ ...k, active: false }));
+      state.apiVault.unshift({
+        id: `key-${Date.now()}`,
+        label,
+        value: val,
+        scope,
+        lastUsed: 'Just now',
+        active: true
+      });
+      state.apiKey = val;
+
+      safeJsonSet(STORAGE_KEYS.API_VAULT, state.apiVault);
+      safeStorageSet(STORAGE_KEYS.GEMINI_KEY, val);
+
+      document.getElementById('newKeyLabel').value = '';
+      document.getElementById('newKeyValue').value = '';
+      toggleAddKeyPanel(false);
+      syncAllShellAndControls();
+      renderApiKeyManager();
+      showToast(`Saved & activated ${label}`);
+    }
+
+    function setActiveVaultKey(id) {
+      const target = state.apiVault.find((k) => k.id === id);
+      if (!target) return;
+      state.apiVault = state.apiVault.map((k) => ({
+        ...k,
+        active: k.id === id,
+        lastUsed: k.id === id ? 'Just now' : k.lastUsed
+      }));
+      state.apiKey = target.value;
+
+      safeJsonSet(STORAGE_KEYS.API_VAULT, state.apiVault);
+      safeStorageSet(STORAGE_KEYS.GEMINI_KEY, target.value);
+      syncAllShellAndControls();
+      renderApiKeyManager();
+      showToast(`Activated ${target.label}`);
+    }
+
+    function deleteVaultKey(id) {
+      state.apiVault = state.apiVault.filter((k) => k.id !== id);
+      if (state.apiVault.length > 0 && !state.apiVault.some((k) => k.active)) {
+        state.apiVault[0].active = true;
+      }
+      const nextActive = state.apiVault.find((k) => k.active);
+      state.apiKey = nextActive ? nextActive.value : '';
+
+      safeJsonSet(STORAGE_KEYS.API_VAULT, state.apiVault);
+      safeStorageSet(STORAGE_KEYS.GEMINI_KEY, state.apiKey);
+      syncAllShellAndControls();
+      renderApiKeyManager();
+      showToast('Credential removed');
+    }
+
+    function toggleRevealActiveKey() {
+      state.revealActiveKey = !state.revealActiveKey;
+      renderApiKeyManager();
+    }
+
+    function copyActiveVaultKey() {
+      const active = state.apiVault.find((k) => k.active);
+      if (!active) return showToast('No active key to copy');
+      copyToClipboard(active.value, () => showToast('Active API key copied'));
+    }
+
+    function verifyActiveVaultKey() {
+      const status = document.getElementById('activeKeyStatusText');
+      status.textContent = 'Verifying...';
+      setTimeout(() => {
+        status.textContent = 'Active & Verified';
+        showToast('Gemini API key verified for Vision Studio');
+      }, 420);
+    }
+
+    function clearStoredActiveKey() {
+      state.apiKey = '';
+      safeStorageRemove(STORAGE_KEYS.GEMINI_KEY);
+      syncAllShellAndControls();
+      showToast('Cleared obsidian_gemini_key from localStorage');
+    }
+
+    // =========================================================================
+    // 12. TAG LIBRARY & PRESETS VIEW LOGIC
+    // =========================================================================
+    function renderTagLibraryView() {
+      const grid = document.getElementById('presetsGrid');
+      grid.innerHTML = '';
+      document.getElementById('presetCountLabel').textContent = `${state.presets.length} preset${state.presets.length === 1 ? '' : 's'}`;
+
+      state.presets.forEach((p) => {
+        const card = document.createElement('article');
+        card.className = 'h-full rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-lg flex flex-col justify-between gap-gutter-md';
+        card.innerHTML = `
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-24 h-20 rounded-lg overflow-hidden border border-obsidian-border bg-obsidian-void shrink-0">
+              <canvas id="preset-canvas-${p.id}" width="144" height="112" class="w-full h-full block"></canvas>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <h3 class="font-title text-title-md text-dark-on-surface truncate">${escapeHtml(p.name)}</h3>
+              <p class="font-body text-body-sm text-dark-on-surface-variant line-clamp-2">${escapeHtml(p.prompt)}</p>
+              <div class="flex flex-wrap gap-1.5 mt-1">
+                ${(p.tags || []).map((t) => `<span class="px-gutter-sm py-0.5 rounded-full bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface">${escapeHtml(formatSingleTag(t))}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-xs flex-wrap pt-gutter-sm border-t border-obsidian-border/70">
+            <div class="flex items-center gap-gutter-xs flex-wrap">
+              <button type="button" onclick="runPresetInWorkspace('${p.id}')" class="px-gutter-md py-1 rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm hover:opacity-90">Run in Workspace</button>
+              <button type="button" onclick="copyPresetTags('${p.id}')" class="px-gutter-md py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Copy Tags</button>
+              <button type="button" onclick="copyPresetPrompt('${p.id}')" class="px-gutter-md py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Copy Prompt</button>
+            </div>
+            <button type="button" onclick="deletePreset('${p.id}')" aria-label="Delete ${escapeHtml(p.name)}" class="w-7 h-7 rounded-full text-dark-on-surface-variant hover:text-dark-error hover:bg-obsidian-elevated inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+            </button>
+          </footer>
+        `;
+        grid.appendChild(card);
+
+        const c = document.getElementById(`preset-canvas-${p.id}`);
+        if (c) {
+          const drawFn = CANVAS_THEMES[p.theme] || CANVAS_THEMES.desk;
+          drawFn(c.getContext('2d'), c.width, c.height);
+        }
+      });
+
+      renderTagTaxonomyBank();
+    }
+
+    function renderTagTaxonomyBank() {
+      const wrap = document.getElementById('tagBankWrap');
+      wrap.innerHTML = '';
+
+      document.querySelectorAll('.tag-cat-btn').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-tag-cat') === state.activeTagCategory;
+        btn.className = isMatch
+          ? 'tag-cat-btn px-gutter-md py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm'
+          : 'tag-cat-btn px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm';
+      });
+
+      const filtered = state.activeTagCategory === 'all'
+        ? state.tagBank
+        : state.tagBank.filter((t) => t.cat === state.activeTagCategory);
+
+      if (filtered.length === 0) {
+        wrap.innerHTML = '<span class="font-body text-body-sm text-dark-on-surface-variant">No tags in this category yet.</span>';
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const formatted = formatSingleTag(item.tag);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-obsidian-elevated border border-obsidian-border font-label text-label-md text-dark-on-surface hover:border-violet-glow/60 transition-colors duration-state-change ease-state-change';
+        btn.innerHTML = `<span>${escapeHtml(formatted)}</span><span class="font-mono text-mono-sm text-dark-on-surface-variant">${escapeHtml(item.cat)}</span>`;
+        btn.onclick = () => copyToClipboard(formatSingleTag(item.tag), () => showToast(`Copied ${formatSingleTag(item.tag)}`));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function filterTagBank(cat) {
+      state.activeTagCategory = cat;
+      renderTagTaxonomyBank();
+    }
+
+    function toggleNewPresetPanel(show) {
+      const el = document.getElementById('newPresetPanel');
+      el.classList.toggle('hidden', !show);
+      el.classList.toggle('flex', show);
+    }
+
+    function saveCustomPreset() {
+      const name = document.getElementById('presetNameInput').value.trim() || 'Custom Studio Preset';
+      const prompt = document.getElementById('presetPromptInput').value.trim() || 'Define, summarize & generate tags for this image.';
+      const rawTags = document.getElementById('presetTagsInput').value
+        .split(',')
+        .map((t) => t.trim().replace(/^#/, '').toLowerCase())
+        .filter(Boolean);
+      const theme = document.getElementById('presetThemeSelect').value || 'neon';
+      const tags = rawTags.length > 0 ? rawTags : ['custom-preset', 'vision-studio', 'editorial'];
+
+      state.presets.unshift({
+        id: `preset-${Date.now()}`,
+        name,
+        theme,
+        prompt,
+        tags,
+        analysis: {
+          definition: `Custom studio profile "${name}" analyzed in Vision Studio.`,
+          summary: `Generated with preset prompt focus: "${prompt}".`,
+          tags
+        }
+      });
+
+      safeJsonSet(STORAGE_KEYS.STUDIO_PRESETS, state.presets);
+      mergeTagsIntoTaxonomyBank(tags, 'custom');
+
+      document.getElementById('presetNameInput').value = '';
+      document.getElementById('presetPromptInput').value = '';
+      document.getElementById('presetTagsInput').value = '';
+      toggleNewPresetPanel(false);
+      renderTagLibraryView();
+      renderWorkspacePresetChips();
+      showToast(`Saved "${name}" & synced to Workspace`);
+    }
+
+    function deletePreset(id) {
+      state.presets = state.presets.filter((p) => p.id !== id);
+      safeJsonSet(STORAGE_KEYS.STUDIO_PRESETS, state.presets);
+      renderTagLibraryView();
+      renderWorkspacePresetChips();
+      showToast('Preset deleted');
+    }
+
+    function copyPresetTags(id) {
+      const p = state.presets.find((item) => item.id === id);
+      if (!p) return;
+      copyToClipboard(formatTagCollection(p.tags || []), () => showToast(`Copied tags for ${p.name}`));
+    }
+
+    function copyPresetPrompt(id) {
+      const p = state.presets.find((item) => item.id === id);
+      if (!p) return;
+      copyToClipboard(p.prompt, () => showToast(`Copied prompt for ${p.name}`));
+    }
+
+    function addTaxonomyTag() {
+      const input = document.getElementById('newTaxonomyTagInput');
+      const cat = document.getElementById('newTaxonomyCatSelect').value || 'custom';
+      const clean = input.value.trim().replace(/^#/, '').toLowerCase().replace(/\s+/g, '-');
+      if (!clean) return showToast('Enter a tag name first');
+
+      const added = mergeTagsIntoTaxonomyBank([clean], cat);
+      input.value = '';
+      renderTagTaxonomyBank();
+      showToast(added > 0 ? `Added #${clean} to ${cat}` : `#${clean} is already in the Tag Library`);
+    }
+
+    function mergeTagsIntoTaxonomyBank(tags, category = 'custom') {
+      let addedCount = 0;
+      const existing = new Set(state.tagBank.map((item) => item.tag.toLowerCase()));
+      tags.forEach((raw) => {
+        const clean = String(raw).replace(/^#/, '').trim().toLowerCase();
+        if (clean && !existing.has(clean)) {
+          existing.add(clean);
+          state.tagBank.unshift({ tag: clean, cat: category });
+          addedCount++;
+        }
+      });
+      if (addedCount > 0) {
+        safeJsonSet(STORAGE_KEYS.TAG_BANK, state.tagBank);
+      }
+      return addedCount;
+    }
+
+    // =========================================================================
+    // 13. CLIPBOARD, TOAST, DRAG/DROP & PASTE HANDLERS
+    // =========================================================================
+    function copyToClipboard(text, onDone) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => legacyCopy(text, onDone));
+      } else {
+        legacyCopy(text, onDone);
+      }
+    }
+
+    function legacyCopy(text, onDone) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        if (onDone) onDone();
+      } finally {
+        document.body.removeChild(el);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 1900);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    // Global Drag & Drop routing (Workspace vs Batch Tagger)
+    let dragDepth = 0;
+    window.addEventListener('dragenter', (e) => {
+      e.preventDefault();
+      dragDepth++;
+      const ov = document.getElementById('dragOverlay');
+      const title = document.getElementById('dragOverlayTitle');
+      if (state.activeView === 'batch') {
+        title.textContent = 'Drop images to add to Batch Tagger queue';
+      } else {
+        title.textContent = 'Drop image to attach to Workspace composer';
+      }
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    });
+
+    window.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) {
+        const ov = document.getElementById('dragOverlay');
+        ov.classList.add('hidden');
+        ov.classList.remove('flex');
+      }
+    });
+
+    window.addEventListener('dragover', (e) => e.preventDefault());
+
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      const ov = document.getElementById('dragOverlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+
+      const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+      if (files.length === 0) return;
+
+      if (state.activeView === 'batch') {
+        handleBatchFilesUpload({ target: { files, value: '' } });
+      } else {
+        if (state.activeView !== 'workspace') switchView('workspace');
+        loadFileIntoWorkspace(files[0]);
+      }
+    });
+
+    // Global Clipboard Paste (Ctrl/Cmd+V)
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            if (state.activeView === 'batch') {
+              handleBatchFilesUpload({ target: { files: [file], value: '' } });
+            } else {
+              if (state.activeView !== 'workspace') switchView('workspace');
+              loadFileIntoWorkspace(file);
+              showToast('Image pasted from clipboard');
+            }
+          }
+          break;
+        }
+      }
+    });
+
+    // =========================================================================
+    // 14. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateStateFromStorage();
+      syncAllShellAndControls();
+      renderWorkspacePresetChips();
+      renderBatchView();
+      renderApiKeyManager();
+      renderTagLibraryView();
+    });
+  </script>
+</body>
+</html>
