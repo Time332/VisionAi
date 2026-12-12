@@ -1,0 +1,1416 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Studio — Obsidian Image Definer, Summarizer &amp; Tagger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-void': '#050507',
+        'obsidian-card': '#0E0E12',
+        'obsidian-elevated': '#18181D',
+        'obsidian-border': '#27272E',
+        'violet-glow': '#A855F7',
+        'live-emerald': '#22C55E',
+        'verify-blue': '#1D9BF0',
+        'light-primary': '#7800CE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9333EA',
+        'light-on-primary-container': '#F6E6FF',
+        'light-secondary': '#006E2F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6BFF8F',
+        'light-on-secondary-container': '#007432',
+        'light-tertiary': '#00568A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006FB0',
+        'light-on-tertiary-container': '#E0EDFF',
+        'light-error': '#B91A24',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#930013',
+        'light-background': '#FBF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF8FC',
+        'light-surface-dim': '#DCD9DD',
+        'light-surface-bright': '#FBF8FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F7',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E6',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#ECDEF3',
+        'light-on-surface-variant': '#4D4354',
+        'light-outline': '#7E7386',
+        'light-outline-variant': '#CFC2D7',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F3F0F4',
+        'light-inverse-primary': '#DDB8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#DDB8FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#9333EA',
+        'dark-on-primary-container': '#F6E6FF',
+        'dark-secondary': '#4AE176',
+        'dark-on-secondary': '#003915',
+        'dark-secondary-container': '#00B954',
+        'dark-on-secondary-container': '#004119',
+        'dark-tertiary': '#99CBFF',
+        'dark-on-tertiary': '#003354',
+        'dark-tertiary-container': '#006FB0',
+        'dark-on-tertiary-container': '#E0EDFF',
+        'dark-error': '#FFB3AD',
+        'dark-on-error': '#68000A',
+        'dark-error-container': '#930013',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-background': '#050507',
+        'dark-on-background': '#E4E1E6',
+        'dark-surface': '#0E0E12',
+        'dark-surface-dim': '#050507',
+        'dark-surface-bright': '#27272E',
+        'dark-surface-container-lowest': '#050507',
+        'dark-surface-container-low': '#121216',
+        'dark-surface-container': '#18181D',
+        'dark-surface-container-high': '#222228',
+        'dark-surface-container-highest': '#2C2C34',
+        'dark-on-surface': '#F3F0F4',
+        'dark-surface-variant': '#27272E',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272E',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#09090B',
+        'dark-inverse-primary': '#861FDD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+        'glow-focus': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'glow-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'glow-focus': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(0.88); opacity: 0.55; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+    .thinking-orb-anim {
+      animation: pulseOrb 1.2s ease-in-out infinite;
+    }
+    .composer-halo::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 32px;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(168, 85, 247, 0.28) 0%,
+        rgba(192, 132, 252, 0.12) 45%,
+        rgba(99, 102, 241, 0.06) 70%,
+        transparent 85%
+      );
+      filter: blur(16px);
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-void text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <!-- Drag & Drop Overlay -->
+  <div id="dragOverlay" class="fixed inset-0 bg-obsidian-void/90 z-50 hidden items-center justify-center p-gutter-xl pointer-events-none">
+    <div class="w-full max-w-md rounded-xl border-2 border-dashed border-violet-glow bg-dark-primary-container/15 p-section text-center">
+      <div class="font-headline text-title-md text-dark-on-surface mb-gutter-xs" data-design-text-token="title-md">Drop image to attach</div>
+      <div class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">PNG, JPG, WEBP, or GIF supported</div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-obsidian-elevated border border-obsidian-border text-dark-on-surface px-gutter-lg py-gutter-sm rounded-full font-label text-label-md shadow-xl opacity-0 pointer-events-none transition-opacity duration-state-change ease-state-change z-50"></div>
+
+  <!-- App Shell -->
+  <div class="min-h-[1024px] flex flex-col bg-obsidian-void text-dark-on-surface relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 h-14 px-gutter-lg flex items-center justify-between border-b border-obsidian-border bg-obsidian-void/95">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="resetChat()" title="Reset Chat" aria-label="Reset Chat" class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetChat()" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface font-label text-label-md hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">New Chat</span>
+        </button>
+      </div>
+
+      <nav aria-label="Vision Studio views" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-obsidian-card border border-obsidian-border">
+        <a href="../vision-studio-workspace/VisionStudioWorkspace.html" class="px-gutter-md py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Workspace</a>
+        <a href="../vision-studio-batch-tagger/VisionStudioBatchTagger.html" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">Batch Tagger</a>
+        <a href="../vision-studio-api-key-manager/VisionStudioApiKeyManager.html" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">API Keys</a>
+        <a href="../vision-studio-tag-library/VisionStudioTagLibrary.html" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">Tag Library</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: chip-with-icon -->
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" id="statusPillBtn" onclick="toggleSettingsDrawer()" title="Configure Backend &amp; API Settings" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary hover:bg-dark-secondary-container/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live-emerald transition-colors duration-state-change ease-state-change">
+          <span id="statusDot" class="w-2 h-2 rounded-full bg-live-emerald" aria-hidden="true"></span>
+          <span id="statusPillText" data-design-text-token="label-md" class="font-label text-label-md">Rust / Live API</span>
+        </button>
+
+        <!-- COMPONENT: button-icon-settings -->
+        <button data-component-id="button-icon-settings" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleSettingsDrawer()" title="Open Settings" aria-label="Open Vision Studio settings" class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Settings Drawer -->
+    <aside id="settingsDrawer" aria-label="Vision Studio Settings" class="hidden fixed top-16 right-4 w-full max-w-sm bg-obsidian-card border border-obsidian-border rounded-xl p-gutter-lg shadow-2xl z-40 flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between pb-gutter-md border-b border-obsidian-border">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm uppercase text-dark-on-surface">VISION STUDIO SETTINGS</span>
+        <button type="button" onclick="toggleSettingsDrawer()" aria-label="Close Settings" class="w-7 h-7 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="backendModeSelect" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Backend Mode</label>
+        <select id="backendModeSelect" onchange="onBackendModeChange(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+          <option value="auto">Auto (Rust /api/chat → Direct API → Local)</option>
+          <option value="rust_only">Rust Backend Only (/api/chat)</option>
+          <option value="direct_api">Direct Browser Gemini API</option>
+          <option value="local_pixel">Offline Local Pixel Mode</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="modelSelect" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Model</label>
+        <select id="modelSelect" onchange="onModelSelectChange(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+          <option value="gemini-4-neon">gemini-4-neon</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="customModelInput" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Custom Model Override</label>
+        <input id="customModelInput" type="text" placeholder="Optional custom model ID..." oninput="onCustomModelInput(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="apiKeyInput" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Gemini API Key</label>
+        <input id="apiKeyInput" type="password" placeholder="AIzaSy..." oninput="onApiKeyInput(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+          Saved in localStorage (<code class="font-mono text-mono-sm">obsidian_gemini_key</code>). Passed to Rust <code class="font-mono text-mono-sm">/api/chat</code> or Direct Gemini API.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="greetingNameInput" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Greeting Name</label>
+        <input id="greetingNameInput" type="text" value="Mzamo" placeholder="Your name..." oninput="onGreetingNameInput(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+      </div>
+    </aside>
+
+    <!-- Main Workspace Stage -->
+    <main id="mainStage" class="flex-1 flex flex-col justify-center px-gutter-lg py-gutter-xl">
+
+      <!-- Chat Conversation Stream -->
+      <section id="chatStream" class="hidden flex-1 w-full max-w-3xl mx-auto pb-gutter-xl flex-col gap-gutter-lg" aria-live="polite"></section>
+
+      <!-- Composer & Hero Dock -->
+      <section class="w-full max-w-3xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Hero View -->
+        <div id="heroBlock" class="flex flex-col gap-gutter-sm px-gutter-xs">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shadow-md">K</span>
+            <span id="heroGreetingText" data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">Hi Mzamo</span>
+          </div>
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">What’s the opening move?</h1>
+        </div>
+
+        <!-- Glowing Composer -->
+        <div class="relative composer-halo">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative z-10 w-full rounded-xl bg-obsidian-card border border-violet-glow/40 shadow-[0_0_28px_-4px_rgba(168,85,247,0.32)] p-gutter-lg flex flex-col gap-gutter-md">
+            <!-- Top Row: Model Selector & Staged Image Chip -->
+            <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Ask</span>
+                <!-- COMPONENT: chip-model-selector -->
+                <button data-component-id="chip-model-selector" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="cycleComposerModel()" title="Click to cycle active model" class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+                  <span id="composerModelLabel" data-design-text-token="mono-md" class="font-mono text-mono-md">gemini-3.5-flash-lite</span>
+                  <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+                </button>
+              </div>
+
+              <!-- Staged Image Chip -->
+              <div id="stagedChip" class="hidden items-center gap-gutter-sm pl-1.5 pr-gutter-md py-1 rounded-full bg-dark-primary-container/25 border border-violet-glow/40 max-w-xs">
+                <img id="stagedChipThumb" src alt="Staged preview" class="w-5 h-5 rounded-full object-cover shrink-0 border border-obsidian-border">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span id="stagedChipName" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface truncate">image.png</span>
+                  <span id="stagedChipDims" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary shrink-0"></span>
+                </div>
+                <button type="button" onclick="clearStagedImage()" title="Remove staged image" aria-label="Remove staged image" class="text-dark-on-surface-variant hover:text-dark-on-surface inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Textarea + Verify Badge -->
+            <div class="flex items-center justify-between gap-gutter-md">
+              <textarea id="promptTextarea" rows="1" placeholder="Upload an image or ask a question..." oninput="autoResizeTextarea(this)" onkeydown="handlePromptKeydown(event)" class="w-full min-h-[40px] max-h-36 bg-transparent border-0 p-0 focus:ring-0 resize-none text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-lg"></textarea>
+              <span class="w-5 h-5 rounded-full bg-verify-blue text-dark-inverse-surface inline-flex items-center justify-center shrink-0" title="Vision Studio ready">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+              </span>
+            </div>
+
+            <!-- Bottom Action Toolbar -->
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-obsidian-border/60">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="document.getElementById(&#39;hiddenFileInput&#39;).click()" title="Upload Image" aria-label="Upload Image" class="w-8 h-8 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <input id="hiddenFileInput" type="file" accept="image/*" class="hidden" onchange="handleFileUpload(event)">
+                <button type="button" onclick="toggleSettingsDrawer()" title="Toggle Settings" aria-label="Toggle Settings" class="w-8 h-8 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="insertHelpfulPrompt()" title="Insert Vision Analysis Prompt" aria-label="Insert Vision Analysis Prompt" class="w-8 h-8 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                </button>
+
+                <!-- COMPONENT: button-icon-send -->
+                <button data-component-id="button-icon-send" data-component-type="button" data-component-variant="icon" type="button" id="submitBtn" onclick="handleSend()" title="Send" aria-label="Send message" class="w-9 h-9 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface inline-flex items-center justify-center hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-opacity duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </div>
+
+        <!-- 4 Preset Chips -->
+        <div id="presetStrip" class="flex flex-wrap justify-center gap-gutter-sm">
+          <!-- COMPONENT: chip-action -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="triggerPreset(&#39;portrait&#39;)" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Moody Portrait Preset</span>
+          </button>
+
+          <!-- COMPONENT: chip-action-2 -->
+          <button data-component-id="chip-action-2" data-component-type="chip" data-component-variant="action" type="button" onclick="triggerPreset(&#39;geometric&#39;)" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Sunlit Geometric Preset</span>
+          </button>
+
+          <button data-component-id="chip-action-3" data-component-type="chip" data-component-variant="action" type="button" onclick="triggerPreset(&#39;desk&#39;)" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Workspace Desk Preset</span>
+          </button>
+
+          <button data-component-id="chip-action-4" data-component-type="chip" data-component-variant="action" type="button" onclick="triggerPreset(&#39;street&#39;)" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Street &amp; Nature Preset</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE STORAGE & STATE
+    // =========================================================================
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage ? window.localStorage.getItem(key) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function safeStorageSet(key, val) {
+      try {
+        if (window.localStorage) window.localStorage.setItem(key, val);
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    const MODEL_OPTIONS = [
+      'gemini-3.5-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-4-hydrogen',
+      'gemini-4-neon'
+    ];
+
+    const appState = {
+      backendMode: 'auto',
+      selectedModel: 'gemini-3.5-flash-lite',
+      customModel: '',
+      apiKey: '',
+      greetingName: 'Mzamo',
+      chatStarted: false,
+      isBusy: false,
+      stagedImage: null,
+      lastAnalyzedImage: null,
+      lastAnalysisResult: null
+    };
+
+    // =========================================================================
+    // 2. HTML5 CANVAS PRESET GENERATORS
+    // =========================================================================
+    const PRESETS = {
+      portrait: {
+        name: 'moody-portrait-preset.png',
+        draw(ctx, w, h) {
+          const bg = ctx.createRadialGradient(w * 0.44, h * 0.36, 14, w * 0.5, h * 0.5, w * 0.72);
+          bg.addColorStop(0, '#31141c');
+          bg.addColorStop(0.55, '#121017');
+          bg.addColorStop(1, '#050508');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          const rim = ctx.createRadialGradient(w * 0.48, h * 0.34, 8, w * 0.46, h * 0.42, w * 0.25);
+          rim.addColorStop(0, 'rgba(244, 114, 182, 0.28)');
+          rim.addColorStop(0.6, 'rgba(168, 85, 247, 0.14)');
+          rim.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = rim;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = '#172554';
+          ctx.beginPath();
+          ctx.ellipse(w * 0.46, h * 0.88, w * 0.25, h * 0.23, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath();
+          ctx.moveTo(w * 0.42, h * 0.67);
+          ctx.lineTo(w * 0.46, h * 0.76);
+          ctx.lineTo(w * 0.50, h * 0.67);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#3f2a24';
+          ctx.beginPath();
+          ctx.ellipse(w * 0.46, h * 0.45, w * 0.105, h * 0.155, -0.04, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#18181b';
+          ctx.beginPath();
+          ctx.ellipse(w * 0.46, h * 0.30, w * 0.16, h * 0.025, -0.04, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(w * 0.385, h * 0.20, w * 0.15, h * 0.10);
+        },
+        analysis: {
+          definition: 'A low-key editorial studio portrait of a subject wearing a dark hat and tailored navy blazer against a shadowed crimson-obsidian backdrop.',
+          summary: 'Positioned slightly left of center with directional rim lighting, the subject separates cleanly from a dark vignette accented by subtle warm-magenta falloff. Deep tonal contrast and structured attire give the frame a dramatic, cinematic mood.',
+          tags: ['portrait', 'low-key', 'editorial', 'studio lighting', 'navy blazer', 'dark backdrop', 'cinematic']
+        }
+      },
+      geometric: {
+        name: 'sunlit-geometric-preset.png',
+        draw(ctx, w, h) {
+          const grad = ctx.createLinearGradient(0, 0, w, h);
+          grad.addColorStop(0, '#fef08a');
+          grad.addColorStop(0.52, '#facc15');
+          grad.addColorStop(1, '#ea580c');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          const sun = ctx.createRadialGradient(w * 0.76, h * 0.22, 6, w * 0.76, h * 0.22, w * 0.28);
+          sun.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+          sun.addColorStop(0.45, 'rgba(254, 249, 195, 0.5)');
+          sun.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          ctx.fillStyle = sun;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = 'rgba(124, 45, 18, 0.18)';
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.44);
+          ctx.lineTo(w * 0.68, h);
+          ctx.lineTo(0, h);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#fffbeb';
+          ctx.fillRect(w * 0.18, h * 0.30, w * 0.25, h * 0.27);
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(w * 0.58, h * 0.58, Math.min(w, h) * 0.145, 0, Math.PI * 2);
+          ctx.fill();
+        },
+        analysis: {
+          definition: 'A bright, sunlit minimalist geometric composition pairing warm amber-gold gradients with a crisp ivory square and dark circular form.',
+          summary: 'High-key daylight illumination casts a sharp diagonal shadow plane across a vibrant yellow-to-orange field. The interplay of pure geometric shapes and strong tonal contrast creates a clean, modern architectural study.',
+          tags: ['geometric', 'sunlit', 'minimalist', 'warm palette', 'high-key', 'architectural', 'contrast']
+        }
+      },
+      desk: {
+        name: 'workspace-desk-preset.png',
+        draw(ctx, w, h) {
+          ctx.fillStyle = '#0e0e13';
+          ctx.fillRect(0, 0, w, h);
+
+          const cone = ctx.createRadialGradient(w * 0.5, h * 0.16, 10, w * 0.5, h * 0.48, w * 0.58);
+          cone.addColorStop(0, 'rgba(192, 132, 252, 0.22)');
+          cone.addColorStop(0.5, 'rgba(226, 232, 240, 0.08)');
+          cone.addColorStop(1, 'rgba(14, 14, 19, 0)');
+          ctx.fillStyle = cone;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.fillStyle = '#18181f';
+          ctx.fillRect(0, h * 0.67, w, h * 0.33);
+
+          ctx.fillStyle = '#07070a';
+          ctx.strokeStyle = '#3f3f46';
+          ctx.lineWidth = 2;
+          ctx.fillRect(w * 0.24, h * 0.25, w * 0.52, h * 0.35);
+          ctx.strokeRect(w * 0.24, h * 0.25, w * 0.52, h * 0.35);
+
+          ctx.fillStyle = '#c084fc';
+          ctx.fillRect(w * 0.28, h * 0.31, w * 0.16, 6);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(w * 0.28, h * 0.37, w * 0.26, 5);
+          ctx.fillStyle = 'rgba(244, 244, 245, 0.24)';
+          ctx.fillRect(w * 0.28, h * 0.43, w * 0.38, 5);
+          ctx.fillRect(w * 0.28, h * 0.49, w * 0.22, 5);
+
+          ctx.fillStyle = '#52525b';
+          ctx.fillRect(w * 0.47, h * 0.60, w * 0.06, h * 0.07);
+          ctx.fillStyle = '#27272a';
+          ctx.fillRect(w * 0.13, h * 0.73, w * 0.19, h * 0.12);
+        },
+        analysis: {
+          definition: 'A dark-mode developer and design workspace featuring a widescreen monitor displaying code lines alongside a desk sketchpad.',
+          summary: 'Centered on a matte dark desk under subtle violet-tinted ambient task lighting, the display highlights clean interface blocks while a foreground notebook grounds the composition. The scene conveys a focused, modern engineering environment.',
+          tags: ['workspace', 'desk setup', 'dark mode', 'monitor', 'developer', 'minimal desk', 'studio']
+        }
+      },
+      street: {
+        name: 'street-nature-preset.png',
+        draw(ctx, w, h) {
+          const sky = ctx.createLinearGradient(0, 0, 0, h * 0.64);
+          sky.addColorStop(0, '#0284c7');
+          sky.addColorStop(1, '#bae6fd');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, w, h * 0.64);
+
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath();
+          ctx.arc(w * 0.20, h * 0.42, w * 0.19, 0, Math.PI * 2);
+          ctx.arc(w * 0.35, h * 0.37, w * 0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#16a34a';
+          ctx.beginPath();
+          ctx.arc(w * 0.26, h * 0.45, w * 0.13, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#27272a';
+          ctx.fillRect(0, h * 0.62, w, h * 0.38);
+          ctx.fillStyle = 'rgba(250, 250, 250, 0.82)';
+          for (let i = 0; i < 5; i++) {
+            const y = h * (0.68 + i * 0.055);
+            const inset = i * 16;
+            ctx.fillRect(w * 0.30 + inset, y, w * 0.40 - inset * 2, 6);
+          }
+        },
+        analysis: {
+          definition: 'An outdoor urban street scene bordered by lush green tree foliage beneath a clear blue sky with white crosswalk markings in the foreground.',
+          summary: 'Bright natural daylight illuminates a wide asphalt roadway where crisp perspective crosswalk stripes lead toward dense emerald foliage on the left. The balance of open sky, greenery, and street geometry creates a clean daytime cityscape.',
+          tags: ['outdoor', 'street', 'nature', 'greenery', 'daylight', 'crosswalk', 'urban']
+        }
+      }
+    };
+
+    function createPresetImagePayload(presetKey) {
+      const preset = PRESETS[presetKey];
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 420;
+      const ctx = canvas.getContext('2d');
+      preset.draw(ctx, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/png');
+      return {
+        dataUrl,
+        base64: dataUrl.split(',')[1],
+        mimeType: 'image/png',
+        name: preset.name,
+        width: canvas.width,
+        height: canvas.height,
+        presetKey
+      };
+    }
+
+    // =========================================================================
+    // 3. SETTINGS & PERSISTENCE
+    // =========================================================================
+    function getEffectiveModel() {
+      return appState.customModel.trim() || appState.selectedModel;
+    }
+
+    function syncAllUI() {
+      const model = getEffectiveModel();
+      document.getElementById('composerModelLabel').textContent = model;
+      document.getElementById('modelSelect').value = appState.selectedModel;
+      document.getElementById('backendModeSelect').value = appState.backendMode;
+      document.getElementById('heroGreetingText').textContent = `Hi ${appState.greetingName || 'Mzamo'}`;
+
+      const pill = document.getElementById('statusPillBtn');
+      const dot = document.getElementById('statusDot');
+      const pillText = document.getElementById('statusPillText');
+      if (appState.backendMode === 'local_pixel') {
+        pill.className = 'inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-primary-container/20 border border-violet-glow/40 text-dark-primary hover:bg-dark-primary-container/30 transition-colors duration-state-change ease-state-change';
+        dot.className = 'w-2 h-2 rounded-full bg-violet-glow';
+        pillText.textContent = 'Local Pixel Mode';
+      } else {
+        pill.className = 'inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary hover:bg-dark-secondary-container/25 transition-colors duration-state-change ease-state-change';
+        dot.className = 'w-2 h-2 rounded-full bg-live-emerald';
+        pillText.textContent = 'Rust / Live API';
+      }
+    }
+
+    function toggleSettingsDrawer() {
+      const drawer = document.getElementById('settingsDrawer');
+      drawer.classList.toggle('hidden');
+      drawer.classList.toggle('flex');
+    }
+
+    function onBackendModeChange(val) {
+      appState.backendMode = val;
+      safeStorageSet('obsidian_backend_mode', val);
+      syncAllUI();
+    }
+
+    function onModelSelectChange(val) {
+      appState.selectedModel = val;
+      appState.customModel = '';
+      document.getElementById('customModelInput').value = '';
+      safeStorageSet('obsidian_selected_model', val);
+      syncAllUI();
+    }
+
+    function onCustomModelInput(val) {
+      appState.customModel = val.trim();
+      syncAllUI();
+    }
+
+    function cycleComposerModel() {
+      appState.customModel = '';
+      document.getElementById('customModelInput').value = '';
+      const nextIdx = (MODEL_OPTIONS.indexOf(appState.selectedModel) + 1) % MODEL_OPTIONS.length;
+      appState.selectedModel = MODEL_OPTIONS[nextIdx];
+      safeStorageSet('obsidian_selected_model', appState.selectedModel);
+      syncAllUI();
+    }
+
+    function onApiKeyInput(val) {
+      appState.apiKey = val.trim();
+      safeStorageSet('obsidian_gemini_key', appState.apiKey);
+    }
+
+    function onGreetingNameInput(val) {
+      appState.greetingName = val.trim() || 'Mzamo';
+      safeStorageSet('obsidian_greeting_name', appState.greetingName);
+      syncAllUI();
+    }
+
+    // =========================================================================
+    // 4. IMAGE STAGING & FILE / PASTE / DRAG-DROP HANDLERS
+    // =========================================================================
+    function stageImageObject(imgObj) {
+      appState.stagedImage = imgObj;
+      document.getElementById('stagedChipThumb').src = imgObj.dataUrl;
+      document.getElementById('stagedChipName').textContent = imgObj.name;
+      document.getElementById('stagedChipDims').textContent =
+        imgObj.width && imgObj.height ? `(${imgObj.width}×${imgObj.height})` : '';
+      const chip = document.getElementById('stagedChip');
+      chip.classList.remove('hidden');
+      chip.classList.add('inline-flex');
+    }
+
+    function clearStagedImage() {
+      appState.stagedImage = null;
+      document.getElementById('hiddenFileInput').value = '';
+      const chip = document.getElementById('stagedChip');
+      chip.classList.add('hidden');
+      chip.classList.remove('inline-flex');
+    }
+
+    function loadFileAsStagedImage(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Please select a valid image file.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const probe = new Image();
+        probe.onload = () => {
+          stageImageObject({
+            dataUrl,
+            base64: dataUrl.split(',')[1],
+            mimeType: file.type || 'image/png',
+            name: file.name || 'pasted-image.png',
+            width: probe.naturalWidth,
+            height: probe.naturalHeight,
+            presetKey: null
+          });
+          document.getElementById('promptTextarea').focus();
+        };
+        probe.onerror = () => {
+          stageImageObject({
+            dataUrl,
+            base64: dataUrl.split(',')[1],
+            mimeType: file.type || 'image/png',
+            name: file.name || 'image.png',
+            width: 0,
+            height: 0,
+            presetKey: null
+          });
+        };
+        probe.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (file) loadFileAsStagedImage(file);
+    }
+
+    function triggerPreset(presetKey) {
+      if (appState.isBusy) return;
+      const payload = createPresetImagePayload(presetKey);
+      stageImageObject(payload);
+      const textarea = document.getElementById('promptTextarea');
+      if (!textarea.value.trim()) {
+        textarea.value = 'Define, summarize & generate tags for this image.';
+        autoResizeTextarea(textarea);
+      }
+      handleSend();
+    }
+
+    function insertHelpfulPrompt() {
+      const textarea = document.getElementById('promptTextarea');
+      textarea.value = appState.stagedImage
+        ? 'Define the main subject, summarize lighting and composition, and generate tags.'
+        : 'What can you do with images and Rust?';
+      autoResizeTextarea(textarea);
+      textarea.focus();
+    }
+
+    function autoResizeTextarea(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 144) + 'px';
+    }
+
+    function handlePromptKeydown(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        handleSend();
+      }
+    }
+
+    // =========================================================================
+    // 5. STRICT TURN ROUTING
+    // =========================================================================
+    function isFollowUpAboutLastImage(text) {
+      if (!appState.lastAnalyzedImage || !text) return false;
+      const q = text.toLowerCase().trim();
+      const followUpPatterns = [
+        /\bmore tags\b/, /\bshorter summary\b/, /\blonger summary\b/, /\blighting\b/,
+        /\bcolors?\b/, /\bpalette\b/, /\bdescribe\b/, /\bwhat else\b/, /\bthis image\b/,
+        /\bthe image\b/, /\bthe photo\b/, /\bthis photo\b/, /\bthe picture\b/, /\bbackground\b/,
+        /\bsubject\b/, /\bmood\b/, /\bcomposition\b/, /\btags?\b/, /\bsummary\b/,
+        /\bdefinition\b/, /\bdimensions?\b/, /\baspect ratio\b/
+      ];
+      return followUpPatterns.some((rx) => rx.test(q));
+    }
+
+    function enterChatView() {
+      if (appState.chatStarted) return;
+      appState.chatStarted = true;
+      const stage = document.getElementById('mainStage');
+      stage.classList.remove('justify-center');
+      stage.classList.add('justify-between');
+      document.getElementById('heroBlock').classList.add('hidden');
+      document.getElementById('presetStrip').classList.add('hidden');
+      const stream = document.getElementById('chatStream');
+      stream.classList.remove('hidden');
+      stream.classList.add('flex');
+    }
+
+    function resetChat() {
+      appState.chatStarted = false;
+      appState.isBusy = false;
+      appState.lastAnalyzedImage = null;
+      appState.lastAnalysisResult = null;
+      clearStagedImage();
+      const textarea = document.getElementById('promptTextarea');
+      textarea.value = '';
+      textarea.style.height = 'auto';
+      const stream = document.getElementById('chatStream');
+      stream.innerHTML = '';
+      stream.classList.add('hidden');
+      stream.classList.remove('flex');
+      const stage = document.getElementById('mainStage');
+      stage.classList.add('justify-center');
+      stage.classList.remove('justify-between');
+      document.getElementById('heroBlock').classList.remove('hidden');
+      document.getElementById('presetStrip').classList.remove('hidden');
+    }
+
+    async function handleSend() {
+      if (appState.isBusy) return;
+      const textarea = document.getElementById('promptTextarea');
+      const rawPrompt = textarea.value.trim();
+      const capturedImage = appState.stagedImage;
+      clearStagedImage();
+
+      if (!capturedImage && !rawPrompt) {
+        triggerPreset('portrait');
+        return;
+      }
+
+      textarea.value = '';
+      textarea.style.height = 'auto';
+      enterChatView();
+
+      let turnKind = 'text_only';
+      if (capturedImage) {
+        turnKind = 'analyze_image';
+      } else if (isFollowUpAboutLastImage(rawPrompt)) {
+        turnKind = 'follow_up';
+      }
+
+      const displayPrompt = rawPrompt || (capturedImage ? 'Define, summarize & generate tags for this image.' : '');
+      appendUserMessage(displayPrompt, capturedImage);
+      appState.isBusy = true;
+      const thinkingNode = appendThinkingIndicator();
+
+      try {
+        if (turnKind === 'analyze_image') {
+          appState.lastAnalyzedImage = capturedImage;
+          const { analysis, modelUsed } = await executeAnalyzeImageTurn(capturedImage, rawPrompt);
+          appState.lastAnalysisResult = analysis;
+          thinkingNode.remove();
+          appendAnalysisCard(analysis, modelUsed);
+        } else if (turnKind === 'follow_up') {
+          const { text, modelUsed } = await executeFollowUpTurn(
+            appState.lastAnalyzedImage,
+            appState.lastAnalysisResult,
+            rawPrompt
+          );
+          thinkingNode.remove();
+          appendAssistantTextBubble(text, modelUsed);
+        } else {
+          const { text, modelUsed } = await executeTextOnlyTurn(rawPrompt);
+          thinkingNode.remove();
+          appendAssistantTextBubble(text, modelUsed);
+        }
+      } catch (err) {
+        thinkingNode.remove();
+        appendAssistantTextBubble(`Request encountered an issue: ${err.message || 'Unknown error'}.`, 'error');
+      } finally {
+        appState.isBusy = false;
+      }
+    }
+
+    // =========================================================================
+    // 6. BACKEND EXECUTION PIPELINE
+    // =========================================================================
+    async function postRustChat(payload) {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `Rust backend HTTP ${res.status}`);
+      return data;
+    }
+
+    async function callDirectGemini(parts, useStructuredSchema) {
+      const apiKey = appState.apiKey;
+      if (!apiKey) throw new Error('No Gemini API key configured');
+      const primary = getEffectiveModel();
+      const candidates = [primary, ...MODEL_OPTIONS.filter((m) => m !== primary)];
+      let lastErr = new Error('Gemini API request failed');
+
+      for (const modelId of candidates) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const body = { contents: [{ role: 'user', parts }] };
+        if (useStructuredSchema) {
+          body.generationConfig = {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                definition: { type: 'STRING' },
+                summary: { type: 'STRING' },
+                tags: { type: 'ARRAY', items: { type: 'STRING' } }
+              },
+              required: ['definition', 'summary', 'tags']
+            }
+          };
+        }
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const msg = data?.error?.message || `HTTP ${res.status}`;
+          lastErr = new Error(msg);
+          if (res.status === 404 || /no longer available|not found/i.test(msg)) continue;
+          throw lastErr;
+        }
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Empty response from Gemini');
+        return { text, modelUsed: modelId };
+      }
+      throw lastErr;
+    }
+
+    async function executeAnalyzeImageTurn(imageObj, customPrompt) {
+      const mode = appState.backendMode;
+      const model = getEffectiveModel();
+      if (mode === 'auto' || mode === 'rust_only') {
+        try {
+          const reply = await postRustChat({
+            kind: 'analyze_image',
+            image_base64: imageObj.base64,
+            mime_type: imageObj.mimeType,
+            prompt: customPrompt || null,
+            api_key: appState.apiKey || null,
+            model
+          });
+          if (reply.type === 'analysis') return { analysis: reply.analysis, modelUsed: `rust · ${reply.model_used}` };
+        } catch (err) {
+          if (mode === 'rust_only') throw err;
+        }
+      }
+      if ((mode === 'auto' || mode === 'direct_api') && appState.apiKey) {
+        try {
+          const instruction = customPrompt || 'Analyze this image. Provide a concise definition of the primary subject, a 2-3 sentence visual summary covering lighting, colors, and composition, and 6-8 descriptive lowercase tags.';
+          const { text, modelUsed } = await callDirectGemini(
+            [{ text: instruction }, { inlineData: { mimeType: imageObj.mimeType, data: imageObj.base64 } }],
+            true
+          );
+          return { analysis: JSON.parse(text), modelUsed };
+        } catch (err) {
+          if (mode === 'direct_api') throw err;
+        }
+      }
+      await sleep(320);
+      const localAnalysis = await runLocalPixelAnalysis(imageObj, customPrompt);
+      return { analysis: localAnalysis, modelUsed: 'local-pixel-inspector' };
+    }
+
+    async function executeFollowUpTurn(imageObj, priorAnalysis, question) {
+      const mode = appState.backendMode;
+      const model = getEffectiveModel();
+      if (mode === 'auto' || mode === 'rust_only') {
+        try {
+          const reply = await postRustChat({
+            kind: 'follow_up',
+            image_base64: imageObj.base64,
+            mime_type: imageObj.mimeType,
+            question,
+            api_key: appState.apiKey || null,
+            model
+          });
+          if (reply.type === 'message') return { text: reply.text, modelUsed: `rust · ${reply.model_used}` };
+        } catch (err) {
+          if (mode === 'rust_only') throw err;
+        }
+      }
+      if ((mode === 'auto' || mode === 'direct_api') && appState.apiKey) {
+        try {
+          const { text, modelUsed } = await callDirectGemini(
+            [{ text: `Answer this follow-up question concisely about the previously analyzed image: ${question}` }, { inlineData: { mimeType: imageObj.mimeType, data: imageObj.base64 } }],
+            false
+          );
+          return { text, modelUsed };
+        } catch (err) {
+          if (mode === 'direct_api') throw err;
+        }
+      }
+      await sleep(240);
+      const q = question.toLowerCase();
+      const base = priorAnalysis || (await runLocalPixelAnalysis(imageObj, ''));
+      if (q.includes('more tag') || q.includes('tag')) {
+        const extraTags = [...base.tags, imageObj.width > imageObj.height ? 'widescreen-frame' : 'vertical-frame', 'visual-inspection', 'curated-asset'];
+        const unique = Array.from(new Set(extraTags)).map((t) => `#${t.replace(/^#/, '')}`);
+        return { text: `Here is an expanded tag set for ${imageObj.name}:\n${unique.join(' ')}`, modelUsed: 'local-pixel-inspector' };
+      }
+      if (q.includes('shorter') || q.includes('brief')) {
+        return { text: `Short summary of ${imageObj.name}: ${base.definition}`, modelUsed: 'local-pixel-inspector' };
+      }
+      if (q.includes('color') || q.includes('palette') || q.includes('light')) {
+        return { text: `Lighting & color breakdown for ${imageObj.name}: ${base.summary}`, modelUsed: 'local-pixel-inspector' };
+      }
+      return { text: `Regarding ${imageObj.name} (${imageObj.width}×${imageObj.height}px): ${base.summary}`, modelUsed: 'local-pixel-inspector' };
+    }
+
+    async function executeTextOnlyTurn(prompt) {
+      const mode = appState.backendMode;
+      const model = getEffectiveModel();
+      if (mode === 'auto' || mode === 'rust_only') {
+        try {
+          const reply = await postRustChat({ kind: 'text_only', prompt, api_key: appState.apiKey || null, model });
+          if (reply.type === 'message') return { text: reply.text, modelUsed: `rust · ${reply.model_used}` };
+        } catch (err) {
+          if (mode === 'rust_only') throw err;
+        }
+      }
+      if ((mode === 'auto' || mode === 'direct_api') && appState.apiKey) {
+        try {
+          const { text, modelUsed } = await callDirectGemini(
+            [{ text: `You are Vision AI inside an image definer, summarizer, and tagger chat studio. Reply concisely and conversationally to: ${prompt}` }],
+            false
+          );
+          return { text, modelUsed };
+        } catch (err) {
+          if (mode === 'direct_api') throw err;
+        }
+      }
+      await sleep(200);
+      const q = prompt.toLowerCase();
+      if (/^(hi|hello|hey|yo|sup|greetings)\b/.test(q)) {
+        return { text: `Hi ${appState.greetingName}! Upload an image using the "+" button, paste from your clipboard, or pick one of the studio presets to generate a definition, summary, and copyable tags.`, modelUsed: 'local-assistant' };
+      }
+      if (q.includes('rust') || q.includes('prevent') || q.includes('bug')) {
+        return { text: 'In the paired Rust axum backend, each turn is deserialized into a strict `UserTurn` enum (`TextOnly`, `AnalyzeImage`, or `FollowUp`), and on the frontend `stagedImage` is cleared immediately upon send—preventing text-only turns from ever re-attaching a previous photo.', modelUsed: 'local-assistant' };
+      }
+      if (q.includes('what can you do') || q.includes('help') || q.includes('how')) {
+        return { text: 'I analyze images to produce a structured Definition, a visual Summary (lighting, palette, composition), and clickable #tags with one-tap Copy All and Copy JSON actions. Attach any image with "+", drag & drop, or Ctrl/Cmd+V.', modelUsed: 'local-assistant' };
+      }
+      return { text: 'No image is attached to this message. Attach an image using "+", drag & drop, or paste (Ctrl/Cmd+V) whenever you want me to define, summarize, and tag a visual.', modelUsed: 'local-assistant' };
+    }
+
+    // =========================================================================
+    // 7. LOCAL PIXEL ANALYZER
+    // =========================================================================
+    function runLocalPixelAnalysis(imageObj, customPrompt) {
+      return new Promise((resolve) => {
+        if (imageObj.presetKey && PRESETS[imageObj.presetKey]) {
+          resolve(PRESETS[imageObj.presetKey].analysis);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth || 1;
+          const h = img.naturalHeight || 1;
+          const ratio = (w / h).toFixed(2);
+          const orientation = w / h > 1.2 ? 'landscape' : w / h < 0.82 ? 'portrait' : 'square';
+          const size = 64;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          const pixels = ctx.getImageData(0, 0, size, size).data;
+          const luminances = [];
+          let centerLum = 0, centerCount = 0, edgeLum = 0, edgeCount = 0;
+          const buckets = { crimson: 0, amber: 0, emerald: 0, cobalt: 0, violet: 0, neutral: 0 };
+
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              const i = (y * size + x) * 4;
+              const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+              const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+              luminances.push(lum);
+              if (x >= 16 && x < 48 && y >= 16 && y < 48) { centerLum += lum; centerCount++; }
+              else { edgeLum += lum; edgeCount++; }
+              const max = Math.max(r, g, b), min = Math.min(r, g, b);
+              const sat = max === 0 ? 0 : (max - min) / max;
+              if (sat < 0.18) buckets.neutral++;
+              else if (r >= g && r >= b) { if (b > g * 1.15 && b > 80) buckets.violet++; else if (g > r * 0.48) buckets.amber++; else buckets.crimson++; }
+              else if (g > r && g >= b) buckets.emerald++;
+              else { if (r > g * 1.15) buckets.violet++; else buckets.cobalt++; }
+            }
+          }
+          const avgLum = luminances.reduce((a, b) => a + b, 0) / luminances.length;
+          const stdDev = Math.sqrt(luminances.reduce((acc, v) => acc + Math.pow(v - avgLum, 2), 0) / luminances.length);
+          const centerAvg = centerLum / Math.max(1, centerCount);
+          const edgeAvg = edgeLum / Math.max(1, edgeCount);
+          const keyLabel = avgLum < 0.3 ? 'low-key dark' : avgLum > 0.7 ? 'high-key bright' : 'balanced mid-tone';
+          const contrastLabel = stdDev > 0.24 ? 'high-contrast' : stdDev < 0.12 ? 'soft low-contrast' : 'moderate-contrast';
+          let spatialNote = 'balanced tonal distribution across the frame';
+          if (centerAvg - edgeAvg > 0.13) spatialNote = 'an illuminated central focal subject framed by darker outer edges';
+          else if (edgeAvg - centerAvg > 0.13) spatialNote = 'a darker central subject set against brighter surrounding space';
+
+          const sorted = Object.entries(buckets).sort((a, b) => b[1] - a[1]);
+          const primary = sorted[0][0];
+          const secondary = sorted[1][1] > size * size * 0.14 ? sorted[1][0] : null;
+          const paletteText = secondary ? `${primary} and ${secondary} hues` : `${primary} hues`;
+          const definition = `A ${orientation} (${w}×${h}px, ${ratio}:1 aspect ratio), ${keyLabel} ${contrastLabel} visual composition characterized by ${paletteText} and ${spatialNote}.`;
+          const customNote = customPrompt ? ` Prompt focus: "${customPrompt}".` : '';
+          const summary = `Spatial pixel analysis across ${w}×${h}px measures ${Math.round(avgLum * 100)}% mean brightness with ${contrastLabel} dynamic range (${Math.round(stdDev * 100)}% tonal spread). Dominant ${paletteText} anchor ${spatialNote}.${customNote}`;
+          const tags = [orientation, keyLabel.includes('dark') ? 'low-key' : keyLabel.includes('bright') ? 'high-key' : 'mid-tone', contrastLabel, primary, ...(secondary ? [secondary] : []), centerAvg - edgeAvg > 0.13 ? 'centered subject' : 'full-frame', `${w}x${h}`].slice(0, 8);
+          resolve({ definition, summary, tags });
+        };
+        img.onerror = () => {
+          resolve({
+            definition: `Uploaded image (${imageObj.name}) ready for inspection.`,
+            summary: 'The image was attached successfully, though pixel dimensions could not be sampled locally.',
+            tags: ['image', 'uploaded', 'visual']
+          });
+        };
+        img.src = imageObj.dataUrl;
+      });
+    }
+
+    // =========================================================================
+    // 8. CHAT BUBBLE RENDERING
+    // =========================================================================
+    function appendUserMessage(text, imageObj) {
+      const stream = document.getElementById('chatStream');
+      const row = document.createElement('div');
+      row.className = 'flex justify-end w-full';
+      const bubble = document.createElement('div');
+      bubble.className = imageObj
+        ? 'max-w-xs rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-md flex flex-col gap-gutter-sm'
+        : 'max-w-lg rounded-xl bg-obsidian-card border border-obsidian-border px-gutter-lg py-gutter-md text-dark-on-surface font-body text-body-md';
+
+      if (imageObj) {
+        const frame = document.createElement('div');
+        frame.className = 'rounded-lg overflow-hidden border border-obsidian-border bg-obsidian-void';
+        const dimsText = imageObj.width && imageObj.height ? `${imageObj.width}×${imageObj.height}` : '';
+        frame.innerHTML = `
+          <img src="${imageObj.dataUrl}" alt="${escapeHtml(imageObj.name)}" class="w-full max-h-60 object-contain bg-obsidian-void" />
+          <div class="px-gutter-sm py-1.5 bg-obsidian-card border-t border-obsidian-border flex items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant truncate">${escapeHtml(imageObj.name)}</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant shrink-0">${escapeHtml(dimsText)}</span>
+          </div>
+        `;
+        bubble.appendChild(frame);
+      }
+      if (text) {
+        const textNode = document.createElement('div');
+        textNode.className = 'font-body text-body-md text-dark-on-surface';
+        textNode.textContent = text;
+        bubble.appendChild(textNode);
+      }
+      row.appendChild(bubble);
+      stream.appendChild(row);
+      scrollToBottom();
+    }
+
+    function appendThinkingIndicator() {
+      const stream = document.getElementById('chatStream');
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-gutter-md w-full';
+      row.innerHTML = `
+        <div class="w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0">K</div>
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant font-label text-label-md">
+          <span class="w-2 h-2 rounded-full bg-violet-glow thinking-orb-anim"></span>
+          <span>Thinking...</span>
+        </div>
+      `;
+      stream.appendChild(row);
+      scrollToBottom();
+      return row;
+    }
+
+    function appendAssistantTextBubble(text, modelUsed) {
+      const stream = document.getElementById('chatStream');
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-gutter-md w-full';
+      const avatar = document.createElement('div');
+      avatar.className = 'w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0';
+      avatar.textContent = 'K';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'flex-1 max-w-2xl rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-lg text-dark-on-surface font-body text-body-md whitespace-pre-wrap';
+      bubble.textContent = text;
+
+      if (modelUsed && modelUsed !== 'error') {
+        const footer = document.createElement('div');
+        footer.className = 'mt-gutter-sm flex justify-end';
+        footer.innerHTML = `<span class="font-mono text-mono-sm text-dark-on-surface-variant bg-obsidian-void border border-obsidian-border px-gutter-sm py-0.5 rounded-full">${escapeHtml(modelUsed)}</span>`;
+        bubble.appendChild(footer);
+      }
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
+      stream.appendChild(row);
+      scrollToBottom();
+    }
+
+    function appendAnalysisCard(analysis, modelUsed) {
+      const stream = document.getElementById('chatStream');
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-gutter-md w-full';
+      const tags = Array.isArray(analysis.tags) ? analysis.tags : [];
+
+      const avatar = document.createElement('div');
+      avatar.className = 'w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0';
+      avatar.textContent = 'K';
+
+      const card = document.createElement('div');
+      card.className = 'flex-1 rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-xl flex flex-col gap-gutter-lg';
+      card.innerHTML = `
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <span class="font-title text-title-sm uppercase text-dark-primary">DEFINITION</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant bg-obsidian-void border border-obsidian-border px-gutter-sm py-0.5 rounded-full">${escapeHtml(modelUsed || '')}</span>
+          </div>
+          <p class="font-body text-body-lg text-dark-on-surface">${escapeHtml(analysis.definition || '')}</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-obsidian-border">
+          <span class="font-title text-title-sm uppercase text-dark-on-surface-variant">SUMMARY</span>
+          <p class="font-body text-body-md text-dark-on-surface-variant">${escapeHtml(analysis.summary || '')}</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-obsidian-border">
+          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <span class="font-title text-title-sm uppercase text-dark-on-surface-variant">TAGS</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-action="copy-all" class="px-gutter-sm py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Copy All Tags</button>
+              <button type="button" data-action="copy-json" class="px-gutter-sm py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Copy JSON</button>
+            </div>
+          </div>
+          <div class="tags-wrap flex flex-wrap gap-gutter-xs"></div>
+        </div>
+      `;
+
+      const tagsWrap = card.querySelector('.tags-wrap');
+      tags.forEach((raw) => {
+        const clean = String(raw).replace(/^#/, '').trim();
+        if (!clean) return;
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border font-label text-label-md text-dark-on-surface hover:border-violet-glow/60 transition-colors duration-state-change ease-state-change';
+        pill.textContent = `#${clean}`;
+        pill.onclick = () => {
+          copyToClipboard(`#${clean}`, () => {
+            pill.textContent = `#${clean} ✓`;
+            showToast(`Copied #${clean}`);
+            setTimeout(() => { pill.textContent = `#${clean}`; }, 1200);
+          });
+        };
+        tagsWrap.appendChild(pill);
+      });
+
+      const copyAllBtn = card.querySelector('[data-action="copy-all"]');
+      copyAllBtn.onclick = () => {
+        const joined = tags.map((t) => String(t).replace(/^#/, '').trim()).filter(Boolean).map((t) => `#${t}`).join(' ');
+        copyToClipboard(joined, () => {
+          copyAllBtn.textContent = 'Copied!';
+          showToast('All tags copied to clipboard');
+          setTimeout(() => { copyAllBtn.textContent = 'Copy All Tags'; }, 1400);
+        });
+      };
+
+      const copyJsonBtn = card.querySelector('[data-action="copy-json"]');
+      copyJsonBtn.onclick = () => {
+        copyToClipboard(JSON.stringify(analysis, null, 2), () => {
+          copyJsonBtn.textContent = 'JSON Copied!';
+          showToast('Structured JSON copied');
+          setTimeout(() => { copyJsonBtn.textContent = 'Copy JSON'; }, 1400);
+        });
+      };
+
+      row.appendChild(avatar);
+      row.appendChild(card);
+      stream.appendChild(row);
+      scrollToBottom();
+    }
+
+    function scrollToBottom() {
+      const stream = document.getElementById('chatStream');
+      requestAnimationFrame(() => { stream.scrollTop = stream.scrollHeight; });
+    }
+
+    function copyToClipboard(text, onDone) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => legacyCopy(text, onDone));
+      } else {
+        legacyCopy(text, onDone);
+      }
+    }
+
+    function legacyCopy(text, onDone) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        if (onDone) onDone();
+      } finally {
+        document.body.removeChild(el);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    // =========================================================================
+    // 9. DRAG & DROP, PASTE & INITIALIZATION
+    // =========================================================================
+    let dragDepth = 0;
+    window.addEventListener('dragenter', (e) => {
+      e.preventDefault();
+      dragDepth++;
+      const ov = document.getElementById('dragOverlay');
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    });
+    window.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) {
+        const ov = document.getElementById('dragOverlay');
+        ov.classList.add('hidden');
+        ov.classList.remove('flex');
+      }
+    });
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      const ov = document.getElementById('dragOverlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) loadFileAsStagedImage(file);
+    });
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            loadFileAsStagedImage(file);
+            showToast('Image pasted from clipboard');
+          }
+          break;
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedMode = safeStorageGet('obsidian_backend_mode');
+      if (savedMode) appState.backendMode = savedMode;
+      const savedModel = safeStorageGet('obsidian_selected_model');
+      if (savedModel && MODEL_OPTIONS.includes(savedModel)) appState.selectedModel = savedModel;
+      const savedKey = safeStorageGet('obsidian_gemini_key');
+      if (savedKey) {
+        appState.apiKey = savedKey;
+        document.getElementById('apiKeyInput').value = savedKey;
+      }
+      const savedName = safeStorageGet('obsidian_greeting_name');
+      if (savedName) {
+        appState.greetingName = savedName;
+        document.getElementById('greetingNameInput').value = savedName;
+      }
+      syncAllUI();
+    });
+  </script>
+
+
+</body></html>

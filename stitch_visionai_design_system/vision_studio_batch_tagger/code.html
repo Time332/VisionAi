@@ -1,0 +1,679 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Studio Batch Tagger — Obsidian Multi-Asset Analyzer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-void': '#050507',
+        'obsidian-card': '#0E0E12',
+        'obsidian-elevated': '#18181D',
+        'obsidian-border': '#27272E',
+        'violet-glow': '#A855F7',
+        'live-emerald': '#22C55E',
+        'verify-blue': '#1D9BF0',
+        'light-primary': '#7800CE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9333EA',
+        'light-on-primary-container': '#F6E6FF',
+        'light-secondary': '#006E2F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6BFF8F',
+        'light-on-secondary-container': '#007432',
+        'light-tertiary': '#00568A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006FB0',
+        'light-on-tertiary-container': '#E0EDFF',
+        'light-error': '#B91A24',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#930013',
+        'light-background': '#FBF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF8FC',
+        'light-surface-dim': '#DCD9DD',
+        'light-surface-bright': '#FBF8FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F7',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E6',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#ECDEF3',
+        'light-on-surface-variant': '#4D4354',
+        'light-outline': '#7E7386',
+        'light-outline-variant': '#CFC2D7',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F3F0F4',
+        'light-inverse-primary': '#DDB8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#DDB8FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#9333EA',
+        'dark-on-primary-container': '#F6E6FF',
+        'dark-secondary': '#4AE176',
+        'dark-on-secondary': '#003915',
+        'dark-secondary-container': '#00B954',
+        'dark-on-secondary-container': '#004119',
+        'dark-tertiary': '#99CBFF',
+        'dark-on-tertiary': '#003354',
+        'dark-tertiary-container': '#006FB0',
+        'dark-on-tertiary-container': '#E0EDFF',
+        'dark-error': '#FFB3AD',
+        'dark-on-error': '#68000A',
+        'dark-error-container': '#930013',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-background': '#050507',
+        'dark-on-background': '#E4E1E6',
+        'dark-surface': '#0E0E12',
+        'dark-surface-dim': '#050507',
+        'dark-surface-bright': '#27272E',
+        'dark-surface-container-lowest': '#050507',
+        'dark-surface-container-low': '#121216',
+        'dark-surface-container': '#18181D',
+        'dark-surface-container-high': '#222228',
+        'dark-surface-container-highest': '#2C2C34',
+        'dark-on-surface': '#F3F0F4',
+        'dark-surface-variant': '#27272E',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272E',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#09090B',
+        'dark-inverse-primary': '#861FDD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+        'glow-focus': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'glow-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'glow-focus': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .dropzone-halo::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 28px;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(168, 85, 247, 0.22) 0%,
+        rgba(192, 132, 252, 0.08) 50%,
+        transparent 80%
+      );
+      filter: blur(14px);
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-void text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-obsidian-elevated border border-obsidian-border text-dark-on-surface px-gutter-lg py-gutter-sm rounded-full font-label text-label-md shadow-xl opacity-0 pointer-events-none transition-opacity duration-state-change ease-state-change z-50"></div>
+
+  <!-- App Shell -->
+  <div class="min-h-[1024px] flex flex-col bg-obsidian-void text-dark-on-surface relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 h-14 px-gutter-lg flex items-center justify-between border-b border-obsidian-border bg-obsidian-void/95">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="clearBatchQueue()" title="Clear Batch" aria-label="Clear Batch" class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="loadPresetBatch()" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface font-label text-label-md hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">New Batch</span>
+        </button>
+      </div>
+
+      <nav aria-label="Vision Studio views" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-obsidian-card border border-obsidian-border">
+        <a href="../vision-studio-workspace/VisionStudioWorkspace.html" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">Workspace</a>
+        <a href="../vision-studio-batch-tagger/VisionStudioBatchTagger.html" class="px-gutter-md py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">Batch Tagger</a>
+        <a href="../vision-studio-api-key-manager/VisionStudioApiKeyManager.html" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">API Keys</a>
+        <a href="../vision-studio-tag-library/VisionStudioTagLibrary.html" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">Tag Library</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: chip-with-icon -->
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleSettingsDrawer()" title="Configure Backend &amp; API Settings" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary hover:bg-dark-secondary-container/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live-emerald transition-colors duration-state-change ease-state-change">
+          <span class="w-2 h-2 rounded-full bg-live-emerald" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Rust / Live API</span>
+        </button>
+
+        <!-- COMPONENT: button-icon-settings -->
+        <button data-component-id="button-icon-settings" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleSettingsDrawer()" title="Open Settings" aria-label="Open Vision Studio settings" class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Settings Drawer -->
+    <aside id="settingsDrawer" aria-label="Vision Studio Settings" class="hidden fixed top-16 right-4 w-full max-w-sm bg-obsidian-card border border-obsidian-border rounded-xl p-gutter-lg shadow-2xl z-40 flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between pb-gutter-md border-b border-obsidian-border">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm uppercase text-dark-on-surface">VISION STUDIO SETTINGS</span>
+        <button type="button" onclick="toggleSettingsDrawer()" aria-label="Close Settings" class="w-7 h-7 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="batchModelSelect" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Model</label>
+        <select id="batchModelSelect" onchange="onModelChange(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+          <option value="gemini-4-neon">gemini-4-neon</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="tagFormatSelect" data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Tag Output Format</label>
+        <select id="tagFormatSelect" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+          <option value="hashtags">Hashtags (#portrait #low-key)</option>
+          <option value="comma">Comma-separated (portrait, low-key)</option>
+          <option value="json">Structured JSON Array</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Main Batch Tagger Stage -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+
+      <!-- Page Header & Controls -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm uppercase text-dark-primary">BATCH PIPELINE</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">Vision Studio Batch Tagger</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Queue multiple images to extract structured definitions, visual summaries, and copyable tag sets in one pass.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: chip-model-selector -->
+          <button data-component-id="chip-model-selector" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="cycleBatchModel()" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+            <span id="batchModelLabel" data-design-text-token="mono-md" class="font-mono text-mono-md">gemini-3.5-flash-lite</span>
+            <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;batchFileInput&#39;).click()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Images</span>
+          </button>
+          <input id="batchFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleBatchFiles(event)">
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="runBatchBtn" onclick="runAllPending()" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-2 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span id="runBatchLabel" data-design-text-token="label-lg" class="font-label text-label-lg">Run Batch</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Ambient Glow Dropzone -->
+      <section class="relative dropzone-halo">
+        <div id="dropZone" onclick="document.getElementById(&#39;batchFileInput&#39;).click()" class="relative z-10 rounded-xl bg-obsidian-card border border-violet-glow/35 px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-lg cursor-pointer hover:border-violet-glow/60 transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="w-11 h-11 rounded-lg bg-obsidian-elevated border border-obsidian-border flex items-center justify-center text-dark-primary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Drop image assets here or browse files</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Supports PNG, JPG, WEBP, and GIF. Processes locally or via Rust /api/chat.</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span data-design-text-token="mono-sm" id="queueSummaryBadge" class="font-mono text-mono-sm px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant tabular-nums">
+              4 assets · 3 tagged
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Batch Asset Grid -->
+      <section id="batchGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch"></section>
+
+      <!-- Bulk Export Footer Bar -->
+      <footer class="rounded-xl bg-obsidian-card border border-obsidian-border px-gutter-xl py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0">K</span>
+          <div class="flex flex-col">
+            <span id="footerStatsTitle" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface tabular-nums">21 unique tags extracted across 3 tagged assets</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Click any individual #tag pill to copy, or export the entire batch below.</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" onclick="copyAllBatchTags()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Copy All Tags</span>
+          </button>
+
+          <button type="button" onclick="copyBatchJson()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">data_object</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Copy Batch JSON</span>
+          </button>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    const MODEL_OPTIONS = [
+      'gemini-3.5-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-4-hydrogen',
+      'gemini-4-neon'
+    ];
+
+    let activeModel = 'gemini-3.5-flash-lite';
+
+    const PRESET_DRAWS = {
+      portrait(ctx, w, h) {
+        const bg = ctx.createRadialGradient(w * 0.44, h * 0.36, 10, w * 0.5, h * 0.5, w * 0.72);
+        bg.addColorStop(0, '#31141c');
+        bg.addColorStop(0.55, '#121017');
+        bg.addColorStop(1, '#050508');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#172554';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.46, h * 0.88, w * 0.25, h * 0.23, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#3f2a24';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.46, h * 0.45, w * 0.105, h * 0.155, -0.04, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#18181b';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.46, h * 0.30, w * 0.16, h * 0.025, -0.04, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(w * 0.385, h * 0.20, w * 0.15, h * 0.10);
+      },
+      geometric(ctx, w, h) {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#fef08a');
+        grad.addColorStop(0.52, '#facc15');
+        grad.addColorStop(1, '#ea580c');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#fffbeb';
+        ctx.fillRect(w * 0.18, h * 0.30, w * 0.25, h * 0.27);
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(w * 0.58, h * 0.58, Math.min(w, h) * 0.145, 0, Math.PI * 2);
+        ctx.fill();
+      },
+      desk(ctx, w, h) {
+        ctx.fillStyle = '#0e0e13';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#18181f';
+        ctx.fillRect(0, h * 0.67, w, h * 0.33);
+        ctx.fillStyle = '#07070a';
+        ctx.strokeStyle = '#3f3f46';
+        ctx.lineWidth = 2;
+        ctx.fillRect(w * 0.24, h * 0.25, w * 0.52, h * 0.35);
+        ctx.strokeRect(w * 0.24, h * 0.25, w * 0.52, h * 0.35);
+        ctx.fillStyle = '#c084fc';
+        ctx.fillRect(w * 0.28, h * 0.31, w * 0.16, 4);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(w * 0.28, h * 0.39, w * 0.26, 4);
+      },
+      street(ctx, w, h) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.64);
+        sky.addColorStop(0, '#0284c7');
+        sky.addColorStop(1, '#bae6fd');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h * 0.64);
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath();
+        ctx.arc(w * 0.22, h * 0.42, w * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#27272a';
+        ctx.fillRect(0, h * 0.62, w, h * 0.38);
+      }
+    };
+
+    let batchItems = [
+      {
+        id: 'asset-1',
+        name: 'moody-portrait-preset.png',
+        dims: '640×420',
+        status: 'tagged',
+        presetKey: 'portrait',
+        definition: 'Low-key editorial studio portrait with dark hat and tailored navy blazer against a shadowed crimson-obsidian backdrop.',
+        tags: ['portrait', 'low-key', 'editorial', 'studio-lighting', 'navy-blazer', 'cinematic']
+      },
+      {
+        id: 'asset-2',
+        name: 'sunlit-geometric-preset.png',
+        dims: '640×420',
+        status: 'tagged',
+        presetKey: 'geometric',
+        definition: 'Sunlit minimalist geometric composition pairing warm amber-gold gradients with a crisp ivory square and dark sphere.',
+        tags: ['geometric', 'sunlit', 'minimalist', 'warm-palette', 'high-key', 'architectural']
+      },
+      {
+        id: 'asset-3',
+        name: 'workspace-desk-preset.png',
+        dims: '640×420',
+        status: 'tagged',
+        presetKey: 'desk',
+        definition: 'Dark-mode developer workspace featuring an ultrawide monitor with syntax blocks under violet ambient task lighting.',
+        tags: ['workspace', 'desk-setup', 'dark-mode', 'monitor', 'developer', 'studio']
+      },
+      {
+        id: 'asset-4',
+        name: 'street-nature-preset.png',
+        dims: '640×420',
+        status: 'queued',
+        presetKey: 'street',
+        definition: 'Queued for definition and tag extraction. Click Run Batch to analyze.',
+        tags: []
+      }
+    ];
+
+    function toggleSettingsDrawer() {
+      const drawer = document.getElementById('settingsDrawer');
+      drawer.classList.toggle('hidden');
+      drawer.classList.toggle('flex');
+    }
+
+    function onModelChange(val) {
+      activeModel = val;
+      document.getElementById('batchModelLabel').textContent = val;
+    }
+
+    function cycleBatchModel() {
+      const next = MODEL_OPTIONS[(MODEL_OPTIONS.indexOf(activeModel) + 1) % MODEL_OPTIONS.length];
+      activeModel = next;
+      document.getElementById('batchModelLabel').textContent = next;
+      document.getElementById('batchModelSelect').value = next;
+    }
+
+    function renderBatchGrid() {
+      const grid = document.getElementById('batchGrid');
+      grid.innerHTML = '';
+
+      batchItems.forEach((item) => {
+        const card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-elevated');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'elevated');
+        card.className = 'h-full rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-lg flex flex-col justify-between gap-gutter-md';
+
+        const statusBadge = item.status === 'tagged'
+          ? '<span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-live-emerald"></span>Tagged</span>'
+          : '<span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant font-label text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-violet-glow"></span>Queued</span>';
+
+        card.innerHTML = `
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-28 h-20 rounded-lg overflow-hidden border border-obsidian-border bg-obsidian-void shrink-0">
+                <canvas id="canvas-${item.id}" width="160" height="112" class="w-full h-full block"></canvas>
+              </div>
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-dark-on-surface truncate">${escapeHtml(item.name)}</span>
+                  ${statusBadge}
+                </div>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">${escapeHtml(item.dims)}</span>
+                <p class="font-body text-body-sm text-dark-on-surface-variant line-clamp-2 mt-1">${escapeHtml(item.definition)}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="tags-${item.id}"></div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-sm border-t border-obsidian-border/70">
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" onclick="copyItemTags('${item.id}')" class="px-gutter-sm py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Copy Tags</button>
+              <button type="button" onclick="copyItemJson('${item.id}')" class="px-gutter-sm py-1 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface">Copy JSON</button>
+            </div>
+            <button type="button" onclick="removeItem('${item.id}')" aria-label="Remove ${escapeHtml(item.name)}" class="w-7 h-7 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+            </button>
+          </footer>
+        `;
+
+        grid.appendChild(card);
+
+        const canvas = document.getElementById(`canvas-${item.id}`);
+        if (canvas && item.presetKey && PRESET_DRAWS[item.presetKey]) {
+          PRESET_DRAWS[item.presetKey](canvas.getContext('2d'), canvas.width, canvas.height);
+        } else if (canvas && item.imgElement) {
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(item.imgElement, 0, 0, canvas.width, canvas.height);
+        }
+
+        const tagsContainer = document.getElementById(`tags-${item.id}`);
+        if (item.tags.length === 0) {
+          tagsContainer.innerHTML = '<span class="font-body text-body-sm text-dark-on-surface-variant">Pending batch execution...</span>';
+        } else {
+          item.tags.forEach((tag) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border font-label text-label-md text-dark-on-surface hover:border-violet-glow/60 transition-colors duration-state-change ease-state-change';
+            btn.textContent = `#${tag}`;
+            btn.onclick = () => copyText(`#${tag}`, `Copied #${tag}`);
+            tagsContainer.appendChild(btn);
+          });
+        }
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = batchItems.length;
+      const tagged = batchItems.filter((i) => i.status === 'tagged').length;
+      const pending = total - tagged;
+      const uniqueTags = new Set(batchItems.flatMap((i) => i.tags)).size;
+
+      document.getElementById('queueSummaryBadge').textContent = `${total} assets · ${tagged} tagged`;
+      document.getElementById('footerStatsTitle').textContent = `${uniqueTags} unique tags extracted across ${tagged} tagged assets`;
+      document.getElementById('runBatchLabel').textContent = pending > 0 ? `Run Batch (${pending})` : 'Re-run Batch';
+    }
+
+    function runAllPending() {
+      let updated = 0;
+      batchItems = batchItems.map((item) => {
+        if (item.status === 'queued') {
+          updated++;
+          if (item.presetKey === 'street') {
+            return {
+              ...item,
+              status: 'tagged',
+              definition: 'Outdoor urban street scene bordered by lush green tree foliage beneath a clear blue sky.',
+              tags: ['outdoor', 'street', 'nature', 'greenery', 'daylight', 'urban']
+            };
+          }
+          return {
+            ...item,
+            status: 'tagged',
+            definition: `Analyzed visual asset (${item.dims}) via ${activeModel}.`,
+            tags: ['uploaded-asset', 'vision-analyzed', 'high-clarity', 'curated']
+          };
+        }
+        return item;
+      });
+      renderBatchGrid();
+      showToast(updated > 0 ? `Tagged ${updated} queued asset(s)` : 'All assets are already tagged');
+    }
+
+    function handleBatchFiles(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach((file, idx) => {
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            batchItems.push({
+              id: `upload-${Date.now()}-${idx}`,
+              name: file.name,
+              dims: `${img.naturalWidth}×${img.naturalHeight}`,
+              status: 'queued',
+              imgElement: img,
+              definition: 'Queued for definition and tag extraction. Click Run Batch to analyze.',
+              tags: []
+            });
+            renderBatchGrid();
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removeItem(id) {
+      batchItems = batchItems.filter((i) => i.id !== id);
+      renderBatchGrid();
+    }
+
+    function clearBatchQueue() {
+      batchItems = [];
+      renderBatchGrid();
+      showToast('Batch queue cleared');
+    }
+
+    function loadPresetBatch() {
+      window.location.reload();
+    }
+
+    function copyItemTags(id) {
+      const item = batchItems.find((i) => i.id === id);
+      if (!item || item.tags.length === 0) return showToast('No tags yet — run batch first');
+      copyText(item.tags.map((t) => `#${t}`).join(' '), `Copied tags for ${item.name}`);
+    }
+
+    function copyItemJson(id) {
+      const item = batchItems.find((i) => i.id === id);
+      if (!item) return;
+      copyText(JSON.stringify({ name: item.name, dims: item.dims, definition: item.definition, tags: item.tags }, null, 2), `Copied JSON for ${item.name}`);
+    }
+
+    function copyAllBatchTags() {
+      const all = Array.from(new Set(batchItems.flatMap((i) => i.tags))).map((t) => `#${t}`).join(' ');
+      if (!all) return showToast('No tags to copy');
+      copyText(all, 'Copied all unique batch tags');
+    }
+
+    function copyBatchJson() {
+      const payload = batchItems.map((i) => ({ name: i.name, dims: i.dims, status: i.status, definition: i.definition, tags: i.tags }));
+      copyText(JSON.stringify(payload, null, 2), 'Copied full batch JSON');
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(msg));
+      } else {
+        showToast(msg);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', renderBatchGrid);
+  </script>
+
+
+</body></html>

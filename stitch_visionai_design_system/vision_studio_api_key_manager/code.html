@@ -1,0 +1,608 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Studio API Key Manager — Credentials &amp; Routing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-void': '#050507',
+        'obsidian-card': '#0E0E12',
+        'obsidian-elevated': '#18181D',
+        'obsidian-border': '#27272E',
+        'violet-glow': '#A855F7',
+        'live-emerald': '#22C55E',
+        'verify-blue': '#1D9BF0',
+        'light-primary': '#7800CE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9333EA',
+        'light-on-primary-container': '#F6E6FF',
+        'light-secondary': '#006E2F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6BFF8F',
+        'light-on-secondary-container': '#007432',
+        'light-tertiary': '#00568A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006FB0',
+        'light-on-tertiary-container': '#E0EDFF',
+        'light-error': '#B91A24',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#930013',
+        'light-background': '#FBF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF8FC',
+        'light-surface-dim': '#DCD9DD',
+        'light-surface-bright': '#FBF8FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F7',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E6',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#ECDEF3',
+        'light-on-surface-variant': '#4D4354',
+        'light-outline': '#7E7386',
+        'light-outline-variant': '#CFC2D7',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F3F0F4',
+        'light-inverse-primary': '#DDB8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#DDB8FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#9333EA',
+        'dark-on-primary-container': '#F6E6FF',
+        'dark-secondary': '#4AE176',
+        'dark-on-secondary': '#003915',
+        'dark-secondary-container': '#00B954',
+        'dark-on-secondary-container': '#004119',
+        'dark-tertiary': '#99CBFF',
+        'dark-on-tertiary': '#003354',
+        'dark-tertiary-container': '#006FB0',
+        'dark-on-tertiary-container': '#E0EDFF',
+        'dark-error': '#FFB3AD',
+        'dark-on-error': '#68000A',
+        'dark-error-container': '#930013',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-background': '#050507',
+        'dark-on-background': '#E4E1E6',
+        'dark-surface': '#0E0E12',
+        'dark-surface-dim': '#050507',
+        'dark-surface-bright': '#27272E',
+        'dark-surface-container-lowest': '#050507',
+        'dark-surface-container-low': '#121216',
+        'dark-surface-container': '#18181D',
+        'dark-surface-container-high': '#222228',
+        'dark-surface-container-highest': '#2C2C34',
+        'dark-on-surface': '#F3F0F4',
+        'dark-surface-variant': '#27272E',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272E',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#09090B',
+        'dark-inverse-primary': '#861FDD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+        'glow-focus': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'glow-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'glow-focus': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .active-key-halo::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 28px;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(168, 85, 247, 0.24) 0%,
+        rgba(192, 132, 252, 0.08) 50%,
+        transparent 80%
+      );
+      filter: blur(14px);
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-void text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-obsidian-elevated border border-obsidian-border text-dark-on-surface px-gutter-lg py-gutter-sm rounded-full font-label text-label-md shadow-xl opacity-0 pointer-events-none transition-opacity duration-state-change ease-state-change z-50"></div>
+
+  <!-- App Shell -->
+  <div class="min-h-[1024px] flex flex-col bg-obsidian-void text-dark-on-surface relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 h-14 px-gutter-lg flex items-center justify-between border-b border-obsidian-border bg-obsidian-void/95">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleAddKeyPanel(false)" title="Close" aria-label="Close" class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleAddKeyPanel(true)" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface font-label text-label-md hover:bg-obsidian-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">New Key</span>
+        </button>
+      </div>
+
+      <nav aria-label="Vision Studio views" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-obsidian-card border border-obsidian-border">
+        <a href="../vision-studio-workspace/VisionStudioWorkspace.html" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">Workspace</a>
+        <a href="../vision-studio-batch-tagger/VisionStudioBatchTagger.html" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">Batch Tagger</a>
+        <a href="../vision-studio-api-key-manager/VisionStudioApiKeyManager.html" class="px-gutter-md py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">API Keys</a>
+        <a href="../vision-studio-tag-library/VisionStudioTagLibrary.html" class="px-gutter-md py-1 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated font-label text-label-sm transition-colors duration-state-change ease-state-change">Tag Library</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: chip-with-icon -->
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="verifyActiveKey()" title="Verify active API key" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary hover:bg-dark-secondary-container/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live-emerald transition-colors duration-state-change ease-state-change">
+          <span class="w-2 h-2 rounded-full bg-live-emerald" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Rust / Live API</span>
+        </button>
+
+        <!-- COMPONENT: button-icon-settings -->
+        <button data-component-id="button-icon-settings" data-component-type="button" data-component-variant="icon" type="button" onclick="document.getElementById(&#39;routingSection&#39;).scrollIntoView({ behavior: &#39;smooth&#39; })" title="Routing Settings" aria-label="Open Vision Studio settings" class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-obsidian-elevated inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm uppercase text-dark-primary">SECURITY &amp; ROUTING</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface text-balance">Vision Studio API Key Manager</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Manage Gemini API credentials, browser <code class="font-mono text-mono-sm text-dark-on-surface">localStorage</code> persistence, and Rust <code class="font-mono text-mono-sm text-dark-on-surface">/api/chat</code> routing.
+          </p>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="toggleAddKeyPanel(true)" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-2.5 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-glow transition-opacity duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add API Key</span>
+        </button>
+      </section>
+
+      <!-- Inline Add Key Form (Collapsible) -->
+      <section id="addKeyPanel" class="hidden rounded-xl bg-obsidian-card border border-violet-glow/40 p-gutter-xl flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-obsidian-border">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm uppercase text-dark-on-surface">REGISTER NEW CREDENTIAL</span>
+          <button type="button" onclick="toggleAddKeyPanel(false)" aria-label="Close form" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Key Label</span>
+            <input id="newKeyLabel" type="text" placeholder="e.g. Production Vision Key" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Gemini API Key</span>
+            <input id="newKeyValue" type="password" placeholder="AIzaSy..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface placeholder-dark-on-surface-variant/60 font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Default Scope</span>
+            <select id="newKeyScope" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+              <option value="Auto (Rust /api/chat + Direct)">Auto (Rust /api/chat + Direct)</option>
+              <option value="Rust Backend Only (/api/chat)">Rust Backend Only (/api/chat)</option>
+              <option value="Direct Browser Gemini API">Direct Browser Gemini API</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="toggleAddKeyPanel(false)" class="px-gutter-lg py-gutter-sm rounded-full bg-obsidian-elevated border border-obsidian-border font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface">Cancel</button>
+          <button type="button" onclick="saveNewKey()" class="px-gutter-xl py-gutter-sm rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-md hover:opacity-90">Save Credential</button>
+        </div>
+      </section>
+
+      <!-- Active Credential Spotlight Card -->
+      <section class="relative active-key-halo">
+        <article class="relative z-10 rounded-xl bg-obsidian-card border border-violet-glow/40 shadow-[0_0_28px_-4px_rgba(168,85,247,0.28)] p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-8 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0">K</span>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="activeKeyName" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Primary Studio Key</span>
+                  <span class="w-5 h-5 rounded-full bg-verify-blue text-dark-inverse-surface inline-flex items-center justify-center" title="Verified credential">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                  </span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Synced to <code class="font-mono text-mono-sm text-dark-on-surface">localStorage (obsidian_gemini_key)</code></span>
+              </div>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary font-label text-label-sm self-start sm:self-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-live-emerald"></span>
+              <span id="activeKeyStatusText">Active &amp; Verified</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md p-gutter-md rounded-md bg-obsidian-void border border-obsidian-border">
+            <span id="activeKeyDisplay" class="flex-1 font-mono text-mono-md text-dark-on-surface truncate">AIzaSy••••••••••••••••••••••••••••9xK4</span>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" onclick="toggleRevealActive()" class="px-gutter-md py-1.5 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface inline-flex items-center gap-1.5">
+                <span id="revealIcon" class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
+                <span id="revealLabel">Reveal</span>
+              </button>
+              <button type="button" onclick="copyActiveKey()" class="px-gutter-md py-1.5 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                <span>Copy</span>
+              </button>
+              <button type="button" onclick="verifyActiveKey()" class="px-gutter-md py-1.5 rounded bg-obsidian-elevated border border-obsidian-border font-label text-label-sm text-dark-on-surface hover:border-violet-glow/60 inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified_user</span>
+                <span>Test</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Saved Key Vault -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm uppercase text-dark-on-surface-variant">SAVED CREDENTIAL VAULT</h2>
+          <span id="vaultCountLabel" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">3 credentials</span>
+        </div>
+
+        <div id="keyVaultList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+      </section>
+
+      <!-- Backend Routing & Storage Preferences -->
+      <section id="routingSection" class="rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between pb-gutter-sm border-b border-obsidian-border">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm uppercase text-dark-on-surface">BACKEND ROUTING &amp; PERSISTENCE</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">obsidian_gemini_key</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Execution Backend Mode</span>
+            <select id="routingBackendSelect" onchange="updateRoutingBackend(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-body text-body-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+              <option value="auto">Auto (Rust /api/chat → Direct API → Local)</option>
+              <option value="rust_only">Rust Backend Only (/api/chat)</option>
+              <option value="direct_api">Direct Browser Gemini API</option>
+              <option value="local_pixel">Offline Local Pixel Mode</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">Default Vision Model</span>
+            <select id="routingModelSelect" onchange="updateRoutingModel(this.value)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-mono text-mono-md focus:border-violet-glow focus:ring-1 focus:ring-violet-glow focus:outline-none">
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
+              <option value="gemini-4-neon">gemini-4-neon</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-md border-t border-obsidian-border/70">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+            Keys are stored locally in your browser and passed directly to Rust <code class="font-mono text-mono-sm">/api/chat</code> or Gemini endpoints.
+          </p>
+          <button type="button" onclick="clearStoredKey()" class="px-gutter-lg py-gutter-sm rounded-full bg-dark-error-container/25 border border-dark-error/40 text-dark-error font-label text-label-md hover:bg-dark-error-container/40 shrink-0 transition-colors duration-state-change ease-state-change">
+            Clear Stored Key
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function safeStorageGet(key) {
+      try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { if (window.localStorage) window.localStorage.setItem(key, val); } catch (e) {}
+    }
+    function safeStorageRemove(key) {
+      try { if (window.localStorage) window.localStorage.removeItem(key); } catch (e) {}
+    }
+
+    let keys = [
+      {
+        id: 'key-1',
+        label: 'Primary Studio Key',
+        value: 'AIzaSyDemoPrimaryStudio9xK4',
+        scope: 'Auto (Rust /api/chat + Direct)',
+        lastUsed: '2 mins ago',
+        active: true
+      },
+      {
+        id: 'key-2',
+        label: 'Batch Pipeline Key',
+        value: 'AIzaSyDemoBatchPipeline3mP8',
+        scope: 'Rust Backend Only (/api/chat)',
+        lastUsed: 'Yesterday',
+        active: false
+      },
+      {
+        id: 'key-3',
+        label: 'Direct Browser Key',
+        value: 'AIzaSyDemoDirectBrowser7qL2',
+        scope: 'Direct Browser Gemini API',
+        lastUsed: '3 days ago',
+        active: false
+      }
+    ];
+
+    let revealActive = false;
+
+    function maskKey(val) {
+      if (!val || val.length < 10) return '••••••••••••';
+      return `${val.slice(0, 6)}••••••••••••••••••••••••${val.slice(-4)}`;
+    }
+
+    function renderAll() {
+      const active = keys.find((k) => k.active) || keys[0];
+      if (active) {
+        document.getElementById('activeKeyName').textContent = active.label;
+        document.getElementById('activeKeyDisplay').textContent = revealActive ? active.value : maskKey(active.value);
+      } else {
+        document.getElementById('activeKeyName').textContent = 'No Active Key';
+        document.getElementById('activeKeyDisplay').textContent = 'Add a Gemini API key to enable live requests';
+      }
+
+      document.getElementById('revealIcon').textContent = revealActive ? 'visibility_off' : 'visibility';
+      document.getElementById('revealLabel').textContent = revealActive ? 'Hide' : 'Reveal';
+      document.getElementById('vaultCountLabel').textContent = `${keys.length} credential${keys.length === 1 ? '' : 's'}`;
+
+      const list = document.getElementById('keyVaultList');
+      list.innerHTML = '';
+
+      keys.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = `h-full rounded-xl bg-obsidian-card border ${item.active ? 'border-violet-glow/50' : 'border-obsidian-border'} p-gutter-lg flex flex-col justify-between gap-gutter-md`;
+
+        const activePill = item.active
+          ? '<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary font-label text-label-sm">Active</span>'
+          : '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant font-label text-label-sm">Standby</span>';
+
+        card.innerHTML = `
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-dark-on-surface truncate">${escapeHtml(item.label)}</span>
+              ${activePill}
+            </div>
+            <div class="px-gutter-sm py-1.5 rounded bg-obsidian-void border border-obsidian-border font-mono text-mono-sm text-dark-on-surface-variant truncate">
+              ${escapeHtml(maskKey(item.value))}
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-dark-on-surface-variant">${escapeHtml(item.scope)}</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant">Last used: ${escapeHtml(item.lastUsed)}</span>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between pt-gutter-sm border-t border-obsidian-border/70">
+            <button
+              type="button"
+              onclick="setActiveKey('${item.id}')"
+              ${item.active ? 'disabled' : ''}
+              class="px-gutter-md py-1 rounded-full ${item.active ? 'bg-obsidian-elevated border border-obsidian-border text-dark-on-surface-variant cursor-not-allowed' : 'bg-obsidian-elevated border border-obsidian-border text-dark-on-surface hover:border-violet-glow/60'} font-label text-label-sm"
+            >
+              ${item.active ? 'In Use' : 'Set Active'}
+            </button>
+            <button
+              type="button"
+              onclick="deleteKey('${item.id}')"
+              aria-label="Delete ${escapeHtml(item.label)}"
+              class="w-7 h-7 rounded-full text-dark-on-surface-variant hover:text-dark-error hover:bg-obsidian-elevated inline-flex items-center justify-center"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+            </button>
+          </footer>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function toggleAddKeyPanel(show) {
+      const panel = document.getElementById('addKeyPanel');
+      if (show) {
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+      } else {
+        panel.classList.add('hidden');
+        panel.classList.remove('flex');
+      }
+    }
+
+    function saveNewKey() {
+      const label = document.getElementById('newKeyLabel').value.trim() || 'Custom Studio Key';
+      const val = document.getElementById('newKeyValue').value.trim();
+      const scope = document.getElementById('newKeyScope').value;
+      if (!val) return showToast('Enter a Gemini API key');
+
+      keys = keys.map((k) => ({ ...k, active: false }));
+      keys.unshift({
+        id: `key-${Date.now()}`,
+        label,
+        value: val,
+        scope,
+        lastUsed: 'Just now',
+        active: true
+      });
+      safeStorageSet('obsidian_gemini_key', val);
+      document.getElementById('newKeyLabel').value = '';
+      document.getElementById('newKeyValue').value = '';
+      toggleAddKeyPanel(false);
+      renderAll();
+      showToast(`Saved & activated ${label}`);
+    }
+
+    function setActiveKey(id) {
+      const target = keys.find((k) => k.id === id);
+      if (!target) return;
+      keys = keys.map((k) => ({ ...k, active: k.id === id }));
+      safeStorageSet('obsidian_gemini_key', target.value);
+      renderAll();
+      showToast(`Activated ${target.label}`);
+    }
+
+    function deleteKey(id) {
+      keys = keys.filter((k) => k.id !== id);
+      if (keys.length > 0 && !keys.some((k) => k.active)) {
+        keys[0].active = true;
+      }
+      renderAll();
+      showToast('Credential removed');
+    }
+
+    function toggleRevealActive() {
+      revealActive = !revealActive;
+      renderAll();
+    }
+
+    function copyActiveKey() {
+      const active = keys.find((k) => k.active);
+      if (!active) return showToast('No active key to copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(active.value).then(() => showToast('Active API key copied')).catch(() => showToast('Active API key copied'));
+      } else {
+        showToast('Active API key copied');
+      }
+    }
+
+    function verifyActiveKey() {
+      const status = document.getElementById('activeKeyStatusText');
+      status.textContent = 'Verifying...';
+      setTimeout(() => {
+        status.textContent = 'Active & Verified';
+        showToast('Gemini API key verified for Vision Studio');
+      }, 450);
+    }
+
+    function updateRoutingBackend(val) {
+      safeStorageSet('obsidian_backend_mode', val);
+      showToast('Updated backend routing mode');
+    }
+
+    function updateRoutingModel(val) {
+      safeStorageSet('obsidian_selected_model', val);
+      showToast(`Default model set to ${val}`);
+    }
+
+    function clearStoredKey() {
+      safeStorageRemove('obsidian_gemini_key');
+      showToast('Cleared obsidian_gemini_key from localStorage');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedMode = safeStorageGet('obsidian_backend_mode');
+      if (savedMode) document.getElementById('routingBackendSelect').value = savedMode;
+      const savedModel = safeStorageGet('obsidian_selected_model');
+      if (savedModel) document.getElementById('routingModelSelect').value = savedModel;
+      renderAll();
+    });
+  </script>
+
+
+</body></html>

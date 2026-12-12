@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Studio Workspace — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-void': '#050507',
+        'obsidian-card': '#0E0E12',
+        'obsidian-elevated': '#18181D',
+        'obsidian-border': '#27272E',
+        'violet-glow': '#A855F7',
+        'live-emerald': '#22C55E',
+        'verify-blue': '#1D9BF0',
+        'light-primary': '#7800CE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9333EA',
+        'light-on-primary-container': '#F6E6FF',
+        'light-secondary': '#006E2F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#6BFF8F',
+        'light-on-secondary-container': '#007432',
+        'light-tertiary': '#00568A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006FB0',
+        'light-on-tertiary-container': '#E0EDFF',
+        'light-error': '#B91A24',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#930013',
+        'light-background': '#FBF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF8FC',
+        'light-surface-dim': '#DCD9DD',
+        'light-surface-bright': '#FBF8FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F7',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E6',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#ECDEF3',
+        'light-on-surface-variant': '#4D4354',
+        'light-outline': '#7E7386',
+        'light-outline-variant': '#CFC2D7',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F3F0F4',
+        'light-inverse-primary': '#DDB8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#DDB8FF',
+        'dark-on-primary': '#490080',
+        'dark-primary-container': '#9333EA',
+        'dark-on-primary-container': '#F6E6FF',
+        'dark-secondary': '#4AE176',
+        'dark-on-secondary': '#003915',
+        'dark-secondary-container': '#00B954',
+        'dark-on-secondary-container': '#004119',
+        'dark-tertiary': '#99CBFF',
+        'dark-on-tertiary': '#003354',
+        'dark-tertiary-container': '#006FB0',
+        'dark-on-tertiary-container': '#E0EDFF',
+        'dark-error': '#FFB3AD',
+        'dark-on-error': '#68000A',
+        'dark-error-container': '#930013',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-background': '#050507',
+        'dark-on-background': '#E4E1E6',
+        'dark-surface': '#0E0E12',
+        'dark-surface-dim': '#050507',
+        'dark-surface-bright': '#27272E',
+        'dark-surface-container-lowest': '#050507',
+        'dark-surface-container-low': '#121216',
+        'dark-surface-container': '#18181D',
+        'dark-surface-container-high': '#222228',
+        'dark-surface-container-highest': '#2C2C34',
+        'dark-on-surface': '#F3F0F4',
+        'dark-surface-variant': '#27272E',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272E',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#09090B',
+        'dark-inverse-primary': '#861FDD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+        'glow-focus': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'glow-focus': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'glow-focus': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .composer-halo::before {
+      content: ""; position: absolute; inset: -10px; border-radius: 28px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(168, 85, 247, 0.28) 0%, rgba(192, 132, 252, 0.1) 50%, transparent 80%);
+      filter: blur(14px); pointer-events: none; z-index: 0;
+    }
+  </style>
+</head>
+<body class="bg-obsidian-void text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col bg-obsidian-void text-dark-on-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 h-14 px-gutter-md flex items-center justify-between border-b border-obsidian-border bg-obsidian-void/95">
+      <div class="flex items-center gap-gutter-xs">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="resetMobileChat()" aria-label="Reset Chat" class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="resetMobileChat()" class="h-9 inline-flex items-center px-gutter-md rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface font-label text-label-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md">New Chat</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleMobileSettings()" class="inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-full bg-dark-secondary-container/15 border border-live-emerald/40 text-dark-secondary">
+          <span class="w-2 h-2 rounded-full bg-live-emerald" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Rust / Live</span>
+        </button>
+        <button data-component-id="button-icon-settings" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleMobileSettings()" aria-label="Open Vision Studio settings" class="w-9 h-9 rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Settings Sheet -->
+    <aside id="mobileSettings" class="hidden fixed inset-x-3 top-16 bg-obsidian-card border border-obsidian-border rounded-xl p-gutter-lg shadow-2xl z-40 flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-obsidian-border">
+        <span class="font-title text-title-sm uppercase text-dark-on-surface">VISION STUDIO SETTINGS</span>
+        <button type="button" onclick="toggleMobileSettings()" aria-label="Close Settings" class="text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-dark-on-surface-variant">Model</span>
+        <select id="mobileModelSelect" onchange="document.getElementById(&#39;mobileModelLabel&#39;).textContent = this.value" class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-mono text-mono-md">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-dark-on-surface-variant">Gemini API Key</span>
+        <input type="password" placeholder="AIzaSy..." class="w-full px-gutter-md py-gutter-sm rounded-md bg-obsidian-void border border-obsidian-border text-dark-on-surface font-mono text-mono-md">
+      </label>
+    </aside>
+
+    <!-- Main Mobile Stage -->
+    <main class="flex-1 flex flex-col justify-center px-gutter-lg py-gutter-xl gap-gutter-xl">
+      <section id="mobileStream" class="hidden flex-1 flex-col gap-gutter-md"></section>
+
+      <section class="flex flex-col gap-gutter-lg">
+        <!-- Hero -->
+        <div id="mobileHero" class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center">K</span>
+            <span class="font-body text-body-md text-dark-on-surface-variant">Hi Mzamo</span>
+          </div>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-on-surface text-balance">
+            What’s the opening move?
+          </h1>
+        </div>
+
+        <!-- Glowing Composer -->
+        <div class="relative composer-halo">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative z-10 w-full rounded-xl bg-obsidian-card border border-violet-glow/40 shadow-[0_0_24px_-4px_rgba(168,85,247,0.32)] p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-dark-on-surface-variant">Ask</span>
+              <span id="mobileModelLabel" class="px-gutter-md py-1 rounded-full bg-obsidian-elevated border border-obsidian-border font-mono text-mono-sm text-dark-on-surface">gemini-3.5-flash-lite ▾</span>
+            </header>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <textarea id="mobilePrompt" rows="2" placeholder="Upload an image or ask a question..." class="w-full bg-transparent border-0 p-0 focus:ring-0 resize-none text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-md"></textarea>
+              <span class="w-5 h-5 rounded-full bg-verify-blue text-dark-inverse-surface inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+              </span>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-obsidian-border/60">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Upload Image" class="w-8 h-8 rounded-full text-dark-on-surface-variant inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <button type="button" onclick="toggleMobileSettings()" aria-label="Settings" class="w-8 h-8 rounded-full text-dark-on-surface-variant inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Voice input" class="w-8 h-8 rounded-full text-dark-on-surface-variant inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                </button>
+                <button data-component-id="button-icon-send" data-component-type="button" data-component-variant="icon" type="button" onclick="sendMobileDemo()" aria-label="Send message" class="w-9 h-9 rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Preset Chips (2x2 mobile grid) -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="sendMobileDemo(&#39;Moody Portrait Preset&#39;)" class="px-gutter-md py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant font-label text-label-md text-center">Moody Portrait</button>
+          <button type="button" onclick="sendMobileDemo(&#39;Sunlit Geometric Preset&#39;)" class="px-gutter-md py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant font-label text-label-md text-center">Sunlit Geometric</button>
+          <button type="button" onclick="sendMobileDemo(&#39;Workspace Desk Preset&#39;)" class="px-gutter-md py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant font-label text-label-md text-center">Workspace Desk</button>
+          <button type="button" onclick="sendMobileDemo(&#39;Street &amp; Nature Preset&#39;)" class="px-gutter-md py-gutter-sm rounded-full bg-obsidian-card border border-obsidian-border text-dark-on-surface-variant font-label text-label-md text-center">Street &amp; Nature</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Vision Studio views" class="sticky bottom-0 z-30 border-t border-obsidian-border bg-obsidian-void/95 px-gutter-sm py-1.5 grid grid-cols-4 gap-1">
+      <a href="../vision-studio-workspace-mobile/VisionStudioWorkspaceMobile.html" class="flex flex-col items-center justify-center py-1 rounded-lg bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span>Workspace</span>
+      </a>
+      <a href="../vision-studio-batch-tagger-mobile/VisionStudioBatchTaggerMobile.html" class="flex flex-col items-center justify-center py-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+        <span>Batch</span>
+      </a>
+      <a href="../vision-studio-api-key-manager-mobile/VisionStudioApiKeyManagerMobile.html" class="flex flex-col items-center justify-center py-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+        <span>Keys</span>
+      </a>
+      <a href="../vision-studio-tag-library-mobile/VisionStudioTagLibraryMobile.html" class="flex flex-col items-center justify-center py-1 rounded-lg text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>
+        <span>Tags</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleMobileSettings() {
+      const el = document.getElementById('mobileSettings');
+      el.classList.toggle('hidden'); el.classList.toggle('flex');
+    }
+    function sendMobileDemo(presetName) {
+      const prompt = document.getElementById('mobilePrompt').value.trim() || presetName || 'Define, summarize & generate tags.';
+      document.getElementById('mobileHero').classList.add('hidden');
+      const stream = document.getElementById('mobileStream');
+      stream.classList.remove('hidden'); stream.classList.add('flex');
+      stream.innerHTML += `<div class="self-end max-w-xs rounded-xl bg-obsidian-card border border-obsidian-border px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface">${prompt}</div>`;
+      stream.innerHTML += `<div class="flex items-start gap-gutter-sm"><span class="w-7 h-7 rounded bg-dark-primary-container text-dark-on-primary-container font-headline text-label-lg font-bold inline-flex items-center justify-center shrink-0">K</span><div class="rounded-xl bg-obsidian-card border border-obsidian-border p-gutter-md font-body text-body-sm text-dark-on-surface-variant">Analyzed visual composition and extracted #editorial #low-key #studio tags.</div></div>`;
+      document.getElementById('mobilePrompt').value = '';
+    }
+    function resetMobileChat() {
+      document.getElementById('mobileHero').classList.remove('hidden');
+      const stream = document.getElementById('mobileStream');
+      stream.innerHTML = ''; stream.classList.add('hidden'); stream.classList.remove('flex');
+    }
+  </script>
+
+
+</body></html>
